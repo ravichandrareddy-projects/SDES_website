@@ -11,6 +11,8 @@ import WorkflowSection from './components/WorkflowSection';
 import CanvasSequence from './components/CanvasSequence';
 import Navbar from './components/Navbar';
 import SetupGuidePage from './pages/SetupGuidePage';
+import PossibilitiesPage from './pages/PossibilitiesPage';
+
 
 function SectionBadge({ text, color }: { text: string; color: string }) {
   return (
@@ -248,7 +250,9 @@ function AppContent() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/setup" element={<SetupGuidePage />} />
+        <Route path="/possibilities" element={<PossibilitiesPage />} />
       </Routes>
+
 
       {/* ── Footer ── */}
       <footer id="site-footer" style={{

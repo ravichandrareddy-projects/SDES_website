@@ -5,11 +5,12 @@ import { useTheme } from '../context/ThemeContext';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 const navLinks = [
-  { id: 'home',    label: 'Home',        section: 'hero',      route: '/' },
-  { id: 'about',   label: 'About SDES',  section: 'sdes-main', route: '/' },
-  { id: 'workflow',label: 'Workflow',     section: 'workflow',  route: '/' },
-  { id: 'setup',   label: 'Setup Guide', section: null,        route: '/setup' },
-  { id: 'faq',     label: 'FAQ',         section: 'footer',    route: '/' },
+  { id: 'home',          label: 'Home',                  section: 'hero',      route: '/' },
+  { id: 'about',         label: 'About SDES',            section: 'sdes-main', route: '/' },
+  { id: 'workflow',      label: 'Workflow',               section: 'workflow',  route: '/' },
+  { id: 'possibilities', label: 'Endless Possibilities', section: null,        route: '/possibilities' },
+  { id: 'setup',         label: 'Setup Guide',           section: null,        route: '/setup' },
+  { id: 'faq',           label: 'FAQ',                   section: 'footer',    route: '/' },
 ];
 
 export default function Navbar() {
@@ -53,6 +54,7 @@ export default function Navbar() {
   // ── Sync active with route ──
   useEffect(() => {
     if (location.pathname === '/setup') setActive('setup');
+    else if (location.pathname === '/possibilities') setActive('possibilities');
     else setActive('home');
   }, [location.pathname]);
 
@@ -60,11 +62,12 @@ export default function Navbar() {
   const handleNav = (link: typeof navLinks[0]) => {
     setActive(link.id);
 
-    if (link.route === '/setup') {
-      navigate('/setup');
+    if (link.route === '/setup' || link.route === '/possibilities') {
+      navigate(link.route);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
+
 
     if (location.pathname !== '/') {
       navigate('/');
