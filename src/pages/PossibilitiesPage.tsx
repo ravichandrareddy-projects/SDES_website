@@ -5,7 +5,7 @@ import { useTheme } from '../context/ThemeContext';
 import PossibilitySidebar from '../components/possibilities/PossibilitySidebar';
 import PossibilityGraph from '../components/possibilities/PossibilityGraph';
 import PossibilityDetailPanel from '../components/possibilities/PossibilityDetailPanel';
-import { Network, Shield, Sparkles, BookOpen, Building2, Cpu, Zap, Activity } from 'lucide-react';
+import { Network, Zap, Activity } from 'lucide-react';
 
 export default function PossibilitiesPage() {
   const { theme } = useTheme();
@@ -28,7 +28,7 @@ export default function PossibilitiesPage() {
         minHeight: '100svh',
         width: '100%',
         position: 'relative',
-        background: isDark ? '#06080d' : '#f8fafc',
+        background: 'transparent', // Transparent to reveal GlobalBackground falling matrix rain & aurora
         color: isDark ? '#ffffff' : '#0f172a',
         overflow: 'hidden',
         paddingTop: '56px', // Navbar height
@@ -37,7 +37,7 @@ export default function PossibilitiesPage() {
       }}
     >
       {/* Top Protocol Status Bar */}
-      <div className="w-full h-10 bg-slate-950/90 border-b border-white/10 px-6 flex items-center justify-between text-[11px] font-mono select-none z-30 backdrop-blur-md">
+      <div className="w-full h-10 bg-slate-950/60 border-b border-white/10 px-6 flex items-center justify-between text-[11px] font-mono select-none z-30 backdrop-blur-xl">
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#10b981]" />
@@ -66,7 +66,7 @@ export default function PossibilitiesPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowSidebar(!showSidebar)}
-            className="px-3 py-1 rounded-lg bg-slate-900 border border-white/10 hover:border-purple-500/50 text-slate-300 hover:text-white transition font-sans text-xs flex items-center gap-1.5"
+            className="px-3 py-1 rounded-lg bg-slate-900/60 border border-white/10 hover:border-purple-500/50 text-slate-300 hover:text-white transition font-sans text-xs flex items-center gap-1.5 backdrop-blur-md"
           >
             <Network className="w-3.5 h-3.5 text-purple-400" />
             {showSidebar ? 'Hide Explorer' : 'Show Explorer'}

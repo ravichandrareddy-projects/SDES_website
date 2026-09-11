@@ -33,7 +33,6 @@ export default function PossibilityGraph({
   // Calculate node positions around category clusters
   const getNodePos = (node: Possibility, index: number) => {
     const cat = categories.find((c) => c.name.toLowerCase() === node.category.toLowerCase()) || categories[0];
-    const catIndex = categories.indexOf(cat);
     
     // Find items in same category
     const catItems = possibilitiesData.filter((n) => n.category.toLowerCase() === cat.name.toLowerCase());
@@ -54,18 +53,17 @@ export default function PossibilityGraph({
   };
 
   return (
-    <div className="w-full h-full relative flex items-center justify-center bg-slate-950 overflow-hidden select-none">
-      {/* Grid Pattern Background */}
+    <div className="w-full h-full relative flex items-center justify-center bg-transparent overflow-hidden select-none">
+      {/* Subtle Ambient Radial Overlay */}
       <div
-        className="absolute inset-0 opacity-20 pointer-events-none"
+        className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: `radial-gradient(rgba(139, 92, 246, 0.25) 1px, transparent 1px)`,
-          backgroundSize: '24px 24px',
+          background: 'radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 70%)',
         }}
       />
 
       {/* Control Buttons */}
-      <div className="absolute top-4 right-4 z-30 flex items-center gap-2 bg-slate-900/80 p-1.5 rounded-xl border border-white/10 backdrop-blur-md">
+      <div className="absolute top-4 right-4 z-30 flex items-center gap-2 bg-slate-950/60 p-1.5 rounded-xl border border-white/10 backdrop-blur-xl">
         <button
           onClick={() => setZoomLevel((z) => Math.min(z + 0.2, 1.6))}
           className="p-1.5 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition"
@@ -121,8 +119,8 @@ export default function PossibilityGraph({
                   y1="50%"
                   x2={`calc(50% + ${x}px)`}
                   y2={`calc(50% + ${y}px)`}
-                  stroke={isSelected ? catColor : isCatMatch ? `${catColor}40` : 'rgba(255,255,255,0.04)'}
-                  strokeWidth={isSelected ? 2.5 : isCatMatch ? 1 : 0.5}
+                  stroke={isSelected ? catColor : isCatMatch ? `${catColor}50` : 'rgba(255,255,255,0.06)'}
+                  strokeWidth={isSelected ? 2.5 : isCatMatch ? 1.2 : 0.5}
                   strokeDasharray={isSelected ? undefined : '3 3'}
                   filter={isSelected ? 'url(#glow)' : undefined}
                 />
@@ -139,8 +137,8 @@ export default function PossibilityGraph({
             onClick={() => onSelectNode(centerNode.id)}
             className={`absolute z-30 w-32 h-32 rounded-full flex flex-col items-center justify-center cursor-pointer transition-all duration-300 ${
               selectedNodeId === centerNode.id
-                ? 'bg-purple-900/60 border-2 border-purple-400 shadow-[0_0_50px_rgba(139,92,246,0.6)] backdrop-blur-xl'
-                : 'bg-slate-900/90 border border-purple-500/40 shadow-[0_0_30px_rgba(139,92,246,0.3)] hover:border-purple-300 backdrop-blur-xl'
+                ? 'bg-purple-950/70 border-2 border-purple-400 shadow-[0_0_50px_rgba(139,92,246,0.6)] backdrop-blur-2xl'
+                : 'bg-slate-950/70 border border-purple-500/40 shadow-[0_0_30px_rgba(139,92,246,0.3)] hover:border-purple-300 backdrop-blur-2xl'
             }`}
           >
             <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center mb-1 border border-purple-400/40">
@@ -176,10 +174,10 @@ export default function PossibilityGraph({
               whileHover={{ scale: isVisible ? 1.15 : 0.5 }}
               whileTap={{ scale: 0.9 }}
               onClick={() => onSelectNode(node.id)}
-              className={`absolute z-20 w-36 p-2.5 rounded-xl border cursor-pointer backdrop-blur-md transition-all duration-300 ${
+              className={`absolute z-20 w-36 p-2.5 rounded-xl border cursor-pointer backdrop-blur-xl transition-all duration-300 ${
                 isSelected
-                  ? 'bg-slate-900 border-2 shadow-xl ring-2 ring-purple-500/30'
-                  : 'bg-slate-900/80 border-white/10 hover:border-white/40 hover:bg-slate-900'
+                  ? 'bg-slate-950/90 border-2 shadow-xl ring-2 ring-purple-500/30'
+                  : 'bg-slate-950/60 border-white/10 hover:border-white/40 hover:bg-slate-950/80'
               }`}
               style={{
                 transform: `translate(${x}px, ${y}px)`,
