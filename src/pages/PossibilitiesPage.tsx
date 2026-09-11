@@ -5,19 +5,16 @@ import { useTheme } from '../context/ThemeContext';
 import PossibilitySidebar from '../components/possibilities/PossibilitySidebar';
 import PossibilityGraph from '../components/possibilities/PossibilityGraph';
 import PossibilityDetailPanel from '../components/possibilities/PossibilityDetailPanel';
+import { Network, Shield, Sparkles, BookOpen, Building2, Cpu, Zap, Activity } from 'lucide-react';
 
 export default function PossibilitiesPage() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
-  const [activeState, setActiveState] = useState<'minimal' | 'active'>('minimal');
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>('sdes-core');
+  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
-
-  const handleActivate = () => {
-    setActiveState('active');
-    setSelectedNodeId('sdes-core');
-  };
+  const [showSidebar, setShowSidebar] = useState(true);
 
   const handleSelectNode = (id: string) => {
     setSelectedNodeId(id);
@@ -26,115 +23,102 @@ export default function PossibilitiesPage() {
   const selectedNode = possibilitiesData.find((p) => p.id === selectedNodeId);
 
   return (
-    <div style={{
-      minHeight: '100svh',
-      width: '100%',
-      position: 'relative',
-      background: isDark ? '#0B0E14' : '#f8fafc',
-      color: isDark ? '#ffffff' : '#0f172a',
-      overflow: 'hidden',
-      paddingTop: '56px', // Account for navbar
-      display: 'flex',
-    }}>
-      {/* Background elements */}
-      <div style={{
-        position: 'absolute', inset: 0,
-        backgroundImage: isDark ? 'radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 60%)' : 'radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 60%)',
-        pointerEvents: 'none'
-      }} />
+    <div
+      style={{
+        minHeight: '100svh',
+        width: '100%',
+        position: 'relative',
+        background: isDark ? '#06080d' : '#f8fafc',
+        color: isDark ? '#ffffff' : '#0f172a',
+        overflow: 'hidden',
+        paddingTop: '56px', // Navbar height
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
+      {/* Top Protocol Status Bar */}
+      <div className="w-full h-10 bg-slate-950/90 border-b border-white/10 px-6 flex items-center justify-between text-[11px] font-mono select-none z-30 backdrop-blur-md">
+        <div className="flex items-center gap-6">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#10b981]" />
+            <span className="text-slate-300 font-bold tracking-wider">SDES POSSIBILITIES GRAPH ENGINE</span>
+          </div>
 
-      {activeState === 'minimal' ? (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
-          style={{
-            position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column',
-            alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10
-          }}
-          onClick={handleActivate}
-        >
-          <motion.div
-            animate={{ boxShadow: ['0 0 20px rgba(139, 92, 246, 0.2)', '0 0 40px rgba(139, 92, 246, 0.5)', '0 0 20px rgba(139, 92, 246, 0.2)'] }}
-            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-            style={{
-              width: '120px', height: '120px', borderRadius: '50%',
-              background: 'linear-gradient(135deg, rgba(139,92,246,0.1), rgba(6,182,212,0.1))',
-              border: '1px solid rgba(139,92,246,0.3)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              marginBottom: '32px', backdropFilter: 'blur(10px)'
-            }}
-          >
-            <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 900, fontSize: '24px', letterSpacing: '-0.02em' }}>
-              S<span style={{ color: '#8B5CF6' }}>D</span>ES
+          <div className="hidden md:flex items-center gap-4 text-slate-400">
+            <span className="flex items-center gap-1.5">
+              <Network className="w-3.5 h-3.5 text-purple-400" />
+              <strong className="text-white">28</strong> Active Modules
             </span>
-          </motion.div>
-          <h1 style={{ fontFamily: "'Outfit', sans-serif", fontSize: '2rem', fontWeight: 800, marginBottom: '8px' }}>
-            Structured Daily Execution System
-          </h1>
-          <p style={{ color: isDark ? '#94a3b8' : '#64748b', letterSpacing: '0.2em', fontSize: '11px', textTransform: 'uppercase', marginBottom: '40px' }}>
-            · subtle particles · thin atmospheric lines · deep midnight bg ·
-          </p>
-          <div style={{
-            padding: '12px 32px', borderRadius: '100px',
-            background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
-            fontSize: '12px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase',
-            color: '#06B6D4'
-          }}>
-            EXPLORE THE POSSIBILITIES
+            <span>•</span>
+            <span className="flex items-center gap-1.5">
+              <Zap className="w-3.5 h-3.5 text-cyan-400" />
+              <strong className="text-white">5</strong> Domains
+            </span>
+            <span>•</span>
+            <span className="flex items-center gap-1.5">
+              <Activity className="w-3.5 h-3.5 text-emerald-400" />
+              100% Deterministic Lockdown
+            </span>
           </div>
-        </motion.div>
-      ) : (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-          style={{ display: 'flex', width: '100%', height: 'calc(100svh - 56px)' }}
-        >
-          {/* Sidebar */}
-          <div style={{ width: '300px', flexShrink: 0, height: '100%', zIndex: 20 }}>
-            <PossibilitySidebar
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              selectedNodeId={selectedNodeId}
-              onSelectNode={handleSelectNode}
-            />
-          </div>
+        </div>
 
-          {/* Graph Engine Area */}
-          <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
-            <PossibilityGraph
-              searchQuery={searchQuery}
-              selectedNodeId={selectedNodeId}
-              onSelectNode={handleSelectNode}
-            />
-            {/* Top right controls */}
-            <div style={{ position: 'absolute', top: 24, right: 24, zIndex: 30, display: 'flex', gap: '8px' }}>
-              <button
-                onClick={() => handleSelectNode('sdes-core')}
-                style={{
-                  background: 'rgba(11, 14, 20, 0.7)', border: '1px solid rgba(255,255,255,0.1)',
-                  borderRadius: '8px', padding: '8px 16px', color: '#fff', fontSize: '11px',
-                  fontWeight: 600, letterSpacing: '0.05em', cursor: 'pointer', backdropFilter: 'blur(10px)'
-                }}
-              >
-                CENTER SDES
-              </button>
-            </div>
-          </div>
+        {/* Header Actions */}
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setShowSidebar(!showSidebar)}
+            className="px-3 py-1 rounded-lg bg-slate-900 border border-white/10 hover:border-purple-500/50 text-slate-300 hover:text-white transition font-sans text-xs flex items-center gap-1.5"
+          >
+            <Network className="w-3.5 h-3.5 text-purple-400" />
+            {showSidebar ? 'Hide Explorer' : 'Show Explorer'}
+          </button>
+        </div>
+      </div>
 
-          {/* Detail Panel */}
-          <AnimatePresence>
-            {selectedNode && (
-              <PossibilityDetailPanel
-                node={selectedNode}
-                onClose={() => setSelectedNodeId(null)}
+      {/* Main Workspace Layout */}
+      <div className="flex-1 flex w-full h-[calc(100svh-96px)] relative overflow-hidden">
+        {/* Left Sidebar Explorer */}
+        <AnimatePresence>
+          {showSidebar && (
+            <motion.div
+              initial={{ x: -320, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: -320, opacity: 0 }}
+              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+              className="w-80 flex-shrink-0 h-full z-20"
+            >
+              <PossibilitySidebar
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+                selectedCategory={selectedCategory}
+                setSelectedCategory={setSelectedCategory}
+                selectedNodeId={selectedNodeId}
                 onSelectNode={handleSelectNode}
               />
-            )}
-          </AnimatePresence>
-        </motion.div>
-      )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Central Graph Visualizer Area */}
+        <div className="flex-1 relative h-full">
+          <PossibilityGraph
+            searchQuery={searchQuery}
+            selectedCategory={selectedCategory}
+            selectedNodeId={selectedNodeId}
+            onSelectNode={handleSelectNode}
+          />
+        </div>
+
+        {/* Right Detail Panel Drawer */}
+        <AnimatePresence>
+          {selectedNode && (
+            <PossibilityDetailPanel
+              node={selectedNode}
+              onClose={() => setSelectedNodeId(null)}
+              onSelectNode={handleSelectNode}
+            />
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

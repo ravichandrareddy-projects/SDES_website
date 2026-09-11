@@ -1,115 +1,215 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { ZoomIn, ZoomOut, RotateCcw, Shield, Sparkles, BookOpen, Building2, Cpu } from 'lucide-react';
 import { possibilitiesData, Possibility } from '../../data/possibilities';
 
 interface PossibilityGraphProps {
   searchQuery: string;
+  selectedCategory: string;
   selectedNodeId: string | null;
   onSelectNode: (id: string) => void;
 }
 
 export default function PossibilityGraph({
   searchQuery,
+  selectedCategory,
   selectedNodeId,
   onSelectNode,
 }: PossibilityGraphProps) {
-  // Simple orbital node positions around center node (sdes-core)
-  const centerNode = possibilitiesData.find((n) => n.id === 'sdes-core');
-  const otherNodes = possibilitiesData.filter((n) => n.id !== 'sdes-core');
+  const [zoomLevel, setZoomLevel] = useState(1);
 
-  const radius = 220;
+  // Group nodes by category
+  const categories = [
+    { name: 'Core', color: '#8b5cf6', angle: -90, icon: Shield },
+    { name: 'Personal', color: '#06b6d4', angle: -18, icon: Sparkles },
+    { name: 'Education', color: '#10b981', angle: 54, icon: BookOpen },
+    { name: 'Enterprise', color: '#f59e0b', angle: 126, icon: Building2 },
+    { name: 'AI', color: '#ec4899', angle: 198, icon: Cpu },
+  ];
+
+  const centerNode = possibilitiesData.find((n) => n.id === 'sdes-core')!;
+  const satelliteNodes = possibilitiesData.filter((n) => n.id !== 'sdes-core');
+
+  // Calculate node positions around category clusters
+  const getNodePos = (node: Possibility, index: number) => {
+    const cat = categories.find((c) => c.name.toLowerCase() === node.category.toLowerCase()) || categories[0];
+    const catIndex = categories.indexOf(cat);
+    
+    // Find items in same category
+    const catItems = possibilitiesData.filter((n) => n.category.toLowerCase() === cat.name.toLowerCase());
+    const itemIndex = catItems.findIndex((n) => n.id === node.id);
+    
+    const baseAngleRad = (cat.angle * Math.PI) / 180;
+    const catRadius = 260;
+    const catCenterX = Math.cos(baseAngleRad) * catRadius;
+    const catCenterY = Math.sin(baseAngleRad) * catRadius;
+
+    const spreadAngleRad = baseAngleRad + ((itemIndex - (catItems.length - 1) / 2) * 0.28);
+    const subRadius = 140;
+
+    const x = catCenterX + Math.cos(spreadAngleRad) * subRadius;
+    const y = catCenterY + Math.sin(spreadAngleRad) * subRadius;
+
+    return { x, y, catColor: cat.color };
+  };
 
   return (
     <div className="w-full h-full relative flex items-center justify-center bg-slate-950 overflow-hidden select-none">
-      {/* Background SVG Grid and Connecting Lines */}
-      <svg className="absolute inset-0 w-full h-full pointer-events-none">
-        <defs>
-          <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#06B6D4" stopOpacity="0.4" />
-          </linearGradient>
-        </defs>
+      {/* Grid Pattern Background */}
+      <div
+        className="absolute inset-0 opacity-20 pointer-events-none"
+        style={{
+          backgroundImage: `radial-gradient(rgba(139, 92, 246, 0.25) 1px, transparent 1px)`,
+          backgroundSize: '24px 24px',
+        }}
+      />
 
-        {/* Orbit ring */}
-        <circle
-          cx="50%"
-          cy="50%"
-          r={radius}
-          fill="none"
-          stroke="rgba(255,255,255,0.05)"
-          strokeWidth="1"
-          strokeDasharray="4 4"
-        />
-
-        {/* Connectors from center to orbit nodes */}
-        {otherNodes.map((node, index) => {
-          const angle = (index / otherNodes.length) * 2 * Math.PI - Math.PI / 2;
-          const isSelected = selectedNodeId === node.id;
-          return (
-            <line
-              key={node.id}
-              x1="50%"
-              y1="50%"
-              x2={`calc(50% + ${Math.cos(angle) * radius}px)`}
-              y2={`calc(50% + ${Math.sin(angle) * radius}px)`}
-              stroke={isSelected ? '#8B5CF6' : 'rgba(255,255,255,0.1)'}
-              strokeWidth={isSelected ? 2 : 1}
-              strokeDasharray={isSelected ? undefined : '2 2'}
-            />
-          );
-        })}
-      </svg>
-
-      {/* Center Node (SDES Core) */}
-      {centerNode && (
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={() => onSelectNode(centerNode.id)}
-          className={`absolute z-10 w-28 h-28 rounded-full flex flex-col items-center justify-center cursor-pointer transition-all duration-300 ${
-            selectedNodeId === centerNode.id
-              ? 'bg-purple-600/30 border-2 border-purple-400 shadow-2xl shadow-purple-500/50 backdrop-blur-md'
-              : 'bg-slate-900/80 border border-purple-500/30 shadow-lg hover:border-purple-400 backdrop-blur-md'
-          }`}
+      {/* Control Buttons */}
+      <div className="absolute top-4 right-4 z-30 flex items-center gap-2 bg-slate-900/80 p-1.5 rounded-xl border border-white/10 backdrop-blur-md">
+        <button
+          onClick={() => setZoomLevel((z) => Math.min(z + 0.2, 1.6))}
+          className="p-1.5 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition"
+          title="Zoom In"
         >
-          <span className="text-xs font-mono tracking-widest text-purple-400 uppercase font-bold">CORE</span>
-          <span className="text-sm font-bold text-white text-center px-2">{centerNode.title}</span>
-        </motion.div>
-      )}
+          <ZoomIn className="w-4 h-4" />
+        </button>
+        <button
+          onClick={() => setZoomLevel((z) => Math.max(z - 0.2, 0.6))}
+          className="p-1.5 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition"
+          title="Zoom Out"
+        >
+          <ZoomOut className="w-4 h-4" />
+        </button>
+        <button
+          onClick={() => {
+            setZoomLevel(1);
+            onSelectNode('sdes-core');
+          }}
+          className="p-1.5 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition"
+          title="Reset View"
+        >
+          <RotateCcw className="w-4 h-4" />
+        </button>
+      </div>
 
-      {/* Satellite Orbital Nodes */}
-      {otherNodes.map((node: Possibility, index: number) => {
-        const angle = (index / otherNodes.length) * 2 * Math.PI - Math.PI / 2;
-        const xOffset = Math.cos(angle) * radius;
-        const yOffset = Math.sin(angle) * radius;
-        const isSelected = selectedNodeId === node.id;
-        const matchesSearch = searchQuery
-          ? node.title.toLowerCase().includes(searchQuery.toLowerCase())
-          : true;
+      {/* Graph Area */}
+      <motion.div
+        animate={{ scale: zoomLevel }}
+        transition={{ type: 'spring', damping: 20, stiffness: 150 }}
+        className="relative flex items-center justify-center w-full h-full"
+      >
+        {/* SVG Connecting Web */}
+        <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible">
+          <defs>
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
 
-        return (
+          {/* Connectors to 5 Category Hubs & Nodes */}
+          {satelliteNodes.map((node, idx) => {
+            const { x, y, catColor } = getNodePos(node, idx);
+            const isSelected = selectedNodeId === node.id;
+            const isCatMatch = selectedCategory === 'ALL' || node.category.toLowerCase() === selectedCategory.toLowerCase();
+
+            return (
+              <g key={node.id}>
+                {/* Main line to center */}
+                <line
+                  x1="50%"
+                  y1="50%"
+                  x2={`calc(50% + ${x}px)`}
+                  y2={`calc(50% + ${y}px)`}
+                  stroke={isSelected ? catColor : isCatMatch ? `${catColor}40` : 'rgba(255,255,255,0.04)'}
+                  strokeWidth={isSelected ? 2.5 : isCatMatch ? 1 : 0.5}
+                  strokeDasharray={isSelected ? undefined : '3 3'}
+                  filter={isSelected ? 'url(#glow)' : undefined}
+                />
+              </g>
+            );
+          })}
+        </svg>
+
+        {/* Center SDES Core Node */}
+        {centerNode && (
           <motion.div
-            key={node.id}
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: matchesSearch ? 1 : 0.4, opacity: matchesSearch ? 1 : 0.3 }}
             whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={() => onSelectNode(node.id)}
-            style={{
-              transform: `translate(${xOffset}px, ${yOffset}px)`,
-            }}
-            className={`absolute z-20 w-36 p-3 rounded-xl border cursor-pointer backdrop-blur-md transition-all duration-300 ${
-              isSelected
-                ? 'bg-purple-900/40 border-purple-400 shadow-xl shadow-purple-500/30 ring-2 ring-purple-500/20'
-                : 'bg-slate-900/70 border-white/10 hover:border-white/30 hover:bg-slate-900/90'
+            whileTap={{ scale: 0.95 }}
+            onClick={() => onSelectNode(centerNode.id)}
+            className={`absolute z-30 w-32 h-32 rounded-full flex flex-col items-center justify-center cursor-pointer transition-all duration-300 ${
+              selectedNodeId === centerNode.id
+                ? 'bg-purple-900/60 border-2 border-purple-400 shadow-[0_0_50px_rgba(139,92,246,0.6)] backdrop-blur-xl'
+                : 'bg-slate-900/90 border border-purple-500/40 shadow-[0_0_30px_rgba(139,92,246,0.3)] hover:border-purple-300 backdrop-blur-xl'
             }`}
           >
-            <div className="text-[10px] font-mono text-cyan-400 mb-0.5">{node.category}</div>
-            <div className="text-xs font-semibold text-white truncate">{node.title}</div>
-            <div className="text-[9px] text-slate-400 mt-1 line-clamp-1">{node.summary}</div>
+            <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center mb-1 border border-purple-400/40">
+              <Shield className="w-5 h-5 text-purple-400" />
+            </div>
+            <span className="text-[10px] font-mono tracking-widest text-purple-400 font-bold uppercase">
+              SDES KERNEL
+            </span>
+            <span className="text-xs font-black text-white text-center tracking-tight">SDES Core</span>
           </motion.div>
-        );
-      })}
+        )}
+
+        {/* 27 Satellite Nodes */}
+        {satelliteNodes.map((node, idx) => {
+          const { x, y, catColor } = getNodePos(node, idx);
+          const isSelected = selectedNodeId === node.id;
+          const isCatMatch = selectedCategory === 'ALL' || node.category.toLowerCase() === selectedCategory.toLowerCase();
+          const matchesSearch = searchQuery
+            ? node.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+              node.summary.toLowerCase().includes(searchQuery.toLowerCase())
+            : true;
+
+          const isVisible = isCatMatch && matchesSearch;
+
+          return (
+            <motion.div
+              key={node.id}
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{
+                scale: isVisible ? (isSelected ? 1.15 : 1) : 0.4,
+                opacity: isVisible ? 1 : 0.25,
+              }}
+              whileHover={{ scale: isVisible ? 1.15 : 0.5 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={() => onSelectNode(node.id)}
+              className={`absolute z-20 w-36 p-2.5 rounded-xl border cursor-pointer backdrop-blur-md transition-all duration-300 ${
+                isSelected
+                  ? 'bg-slate-900 border-2 shadow-xl ring-2 ring-purple-500/30'
+                  : 'bg-slate-900/80 border-white/10 hover:border-white/40 hover:bg-slate-900'
+              }`}
+              style={{
+                transform: `translate(${x}px, ${y}px)`,
+                borderColor: isSelected ? catColor : undefined,
+                boxShadow: isSelected ? `0 0 25px ${catColor}50` : undefined,
+              }}
+            >
+              <div className="flex items-center justify-between mb-1">
+                <span
+                  className="text-[9px] font-mono font-bold uppercase tracking-wider px-1 rounded"
+                  style={{ color: catColor, backgroundColor: `${catColor}15` }}
+                >
+                  {node.category}
+                </span>
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    node.maturity === 'LIVE'
+                      ? 'bg-emerald-400 shadow-[0_0_6px_#10b981]'
+                      : 'bg-cyan-400 shadow-[0_0_6px_#06b6d4]'
+                  }`}
+                />
+              </div>
+              <div className="text-[11px] font-bold text-white leading-tight truncate">{node.title}</div>
+              <div className="text-[9px] text-slate-400 mt-1 line-clamp-1 leading-relaxed">
+                {node.summary}
+              </div>
+            </motion.div>
+          );
+        })}
+      </motion.div>
     </div>
   );
 }
