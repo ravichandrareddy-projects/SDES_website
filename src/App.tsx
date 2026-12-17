@@ -40,20 +40,20 @@ function TextSection({ badge, badgeColor, title, accentWord, accentColor, paragr
     <section id={id} style={{
       position: 'relative', minHeight: '100svh', width: '100%',
       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-      padding: '120px 6vw', background: 'transparent',
+      padding: 'clamp(72px, 10vw, 120px) clamp(16px, 5vw, 48px)', background: 'transparent',
     }}>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', maxWidth: '1200px', width: '100%' }}>
         <motion.div
           initial={{ opacity: 0, y: -30 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          style={{ textAlign: 'center', marginBottom: '8vh', width: '100%' }}
+          style={{ textAlign: 'center', marginBottom: 'clamp(36px, 7vh, 72px)', width: '100%' }}
         >
           <SectionBadge text={badge} color={badgeColor} />
           <h2 style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 900,
-            fontSize: 'clamp(3rem, 6vw, 5rem)', letterSpacing: '-0.03em', lineHeight: 1.05,
+            fontSize: 'clamp(2.2rem, 6vw, 5rem)', letterSpacing: '-0.03em', lineHeight: 1.05,
             color: isDark ? '#ffffff' : '#0f172a',
-            marginTop: '24px'
+            marginTop: '20px'
           }}>
             {title}{' '}
             <span style={{ color: accentColor }}>{accentWord}</span>
@@ -61,8 +61,8 @@ function TextSection({ badge, badgeColor, title, accentWord, accentColor, paragr
         </motion.div>
 
         <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '32px', width: '100%'
+          display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+          gap: 'clamp(16px, 3vw, 32px)', width: '100%'
         }}>
           {paragraphs.map((p, i) => (
             <motion.div
@@ -70,7 +70,7 @@ function TextSection({ badge, badgeColor, title, accentWord, accentColor, paragr
               initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }} transition={{ duration: 0.8, delay: i * 0.15, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                padding: '40px', borderRadius: '24px',
+                padding: 'clamp(22px, 4vw, 40px)', borderRadius: '24px',
                 background: isDark ? 'rgba(10,10,18,0.4)' : 'rgba(255,255,255,0.85)',
                 backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)',
                 border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(255,255,255,0.6)',
@@ -136,7 +136,7 @@ function Home() {
       <section id="download-section" style={{
         position: 'relative', width: '100%', display: 'flex',
         flexDirection: 'column', alignItems: 'center',
-        padding: '120px 40px', background: 'transparent',
+        padding: 'clamp(72px, 10vw, 120px) clamp(16px, 4vw, 40px)', background: 'transparent',
       }}>
         <SectionBadge text="Acquire The System" color={CYAN} />
         <h2 style={{
@@ -147,15 +147,15 @@ function Home() {
         }}>
           Build The <span style={{ color: CYAN }}>Target.</span>
         </h2>
-        <p style={{ color: isDark ? '#64748b' : '#64748b', fontSize: '16px', marginBottom: '64px', textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>
+        <p style={{ color: isDark ? '#64748b' : '#64748b', fontSize: '16px', marginBottom: 'clamp(36px, 6vw, 64px)', textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>
           Let SDES build the discipline.
         </p>
 
         {/* Primary Desktop Platforms: Windows, Linux, macOS (clean cards — click opens dedicated OS download & commands) */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-          gap: '24px', maxWidth: '1280px', width: '100%', marginBottom: '24px',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+          gap: '20px', maxWidth: '1280px', width: '100%', marginBottom: '20px',
         }}>
           <DownloadCard
             title="Windows 10 / 11"
@@ -189,8 +189,8 @@ function Home() {
         {/* Companion Downloads */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-          gap: '24px', maxWidth: '848px', width: '100%', marginBottom: '56px',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+          gap: '20px', maxWidth: '848px', width: '100%', marginBottom: '48px',
         }}>
           <DownloadCard
             title="Browser Extension"

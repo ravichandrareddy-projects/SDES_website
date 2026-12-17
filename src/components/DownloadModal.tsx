@@ -156,8 +156,10 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
           style={{
             width: '100%',
             maxWidth: '580px',
+            maxHeight: '90svh',
+            overflowY: 'auto',
             borderRadius: '22px',
-            padding: '28px',
+            padding: 'clamp(18px, 4vw, 28px)',
             background: isDark ? 'rgba(9, 13, 24, 0.95)' : 'rgba(255, 255, 255, 0.98)',
             border: `1px solid ${isDark ? `${cfg.accent}35` : `${cfg.accent}45`}`,
             boxShadow: `0 28px 70px rgba(0, 0, 0, 0.65), 0 0 40px ${cfg.accent}18`,

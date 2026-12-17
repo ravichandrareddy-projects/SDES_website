@@ -89,14 +89,14 @@ export default function SetupGuidePage() {
       <Navbar />
       <GlobalBackground />
 
-      <main style={{ paddingTop: '120px', paddingBottom: '120px', maxWidth: '960px', margin: '0 auto', padding: '120px 40px' }}>
+      <main style={{ maxWidth: '960px', margin: '0 auto', padding: 'clamp(92px, 12vw, 120px) clamp(16px, 4vw, 40px)' }}>
 
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          style={{ textAlign: 'center', marginBottom: '80px' }}
+          style={{ textAlign: 'center', marginBottom: 'clamp(40px, 8vw, 80px)' }}
         >
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: '8px',
@@ -133,9 +133,9 @@ export default function SetupGuidePage() {
           transition={{ duration: 0.6, delay: 0.1 }}
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '20px',
-            marginBottom: '60px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+            gap: '16px',
+            marginBottom: '48px',
           }}
         >
           <a
@@ -230,16 +230,19 @@ export default function SetupGuidePage() {
         {/* Steps Timeline */}
         <div style={{ position: 'relative' }}>
 
-          {/* Vertical line */}
-          <div style={{
-            position: 'absolute', left: '28px', top: '24px',
-            bottom: '24px', width: '2px',
-            background: isDark
-              ? 'linear-gradient(to bottom, rgba(0,240,255,0.3), rgba(0,240,255,0.05))'
-              : 'linear-gradient(to bottom, rgba(99,102,241,0.3), rgba(99,102,241,0.05))',
-          }} />
+          {/* Vertical line (desktop/tablet) */}
+          <div
+            className="hidden sm:block"
+            style={{
+              position: 'absolute', left: '28px', top: '24px',
+              bottom: '24px', width: '2px',
+              background: isDark
+                ? 'linear-gradient(to bottom, rgba(0,240,255,0.3), rgba(0,240,255,0.05))'
+                : 'linear-gradient(to bottom, rgba(99,102,241,0.3), rgba(99,102,241,0.05))',
+            }}
+          />
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             {steps.map((step, idx) => (
               <motion.div
                 key={step.num}
@@ -247,19 +250,19 @@ export default function SetupGuidePage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
-                style={{ display: 'flex', gap: '32px', alignItems: 'flex-start' }}
+                className="flex flex-col sm:flex-row gap-3 sm:gap-8 items-start"
               >
                 {/* Step circle */}
                 <div style={{
                   flexShrink: 0,
-                  width: '56px', height: '56px',
+                  width: '46px', height: '46px',
                   borderRadius: '50%',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   background: isDark ? 'rgba(10,10,18,0.9)' : 'rgba(255,255,255,0.9)',
                   border: `2px solid ${step.color}`,
                   boxShadow: `0 0 20px ${step.color}25`,
                   fontFamily: "'JetBrains Mono', monospace",
-                  fontWeight: 900, fontSize: '14px',
+                  fontWeight: 900, fontSize: '13px',
                   color: step.color,
                   zIndex: 1,
                 }}>
@@ -269,7 +272,9 @@ export default function SetupGuidePage() {
                 {/* Content card */}
                 <div style={{
                   flex: 1,
-                  padding: '28px 32px',
+                  width: '100%',
+                  minWidth: 0,
+                  padding: 'clamp(18px, 4vw, 28px) clamp(18px, 4vw, 32px)',
                   borderRadius: '20px',
                   background: isDark ? 'rgba(10,10,18,0.7)' : 'rgba(255,255,255,0.85)',
                   backdropFilter: 'blur(20px)',
@@ -327,7 +332,8 @@ export default function SetupGuidePage() {
                       {step.extraList.map((item, i) => (
                         <div key={i} style={{
                           fontSize: '13px', fontFamily: "'JetBrains Mono', monospace",
-                          color: isDark ? '#e2e8f0' : '#1e293b', lineHeight: '1.6'
+                          color: isDark ? '#e2e8f0' : '#1e293b', lineHeight: '1.6',
+                          overflowWrap: 'anywhere', wordBreak: 'break-word',
                         }}>
                           {item}
                         </div>

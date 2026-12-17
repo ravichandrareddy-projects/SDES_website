@@ -35,7 +35,7 @@ export default function WorkflowSection() {
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
-      padding: '120px 40px',
+      padding: 'clamp(64px, 10vw, 120px) clamp(16px, 4vw, 40px)',
       background: 'transparent',
     }}>
       <div style={{
@@ -51,7 +51,7 @@ export default function WorkflowSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          style={{ textAlign: 'center', marginBottom: '48px' }}
+          style={{ textAlign: 'center', marginBottom: 'clamp(28px, 5vw, 48px)' }}
         >
           <div style={{
             display: 'inline-flex',
@@ -76,7 +76,7 @@ export default function WorkflowSection() {
           <h2 style={{
             fontFamily: "'Outfit', sans-serif",
             fontWeight: 900,
-            fontSize: 'clamp(2rem, 3.5vw, 3.2rem)',
+            fontSize: 'clamp(1.85rem, 3.5vw, 3.2rem)',
             letterSpacing: '-0.02em',
             lineHeight: 1.1,
             color: isDark ? '#ffffff' : '#1e293b'
@@ -94,7 +94,7 @@ export default function WorkflowSection() {
           transition={{ duration: 0.9, delay: 0.2 }}
           style={{
             width: '100%',
-            padding: '40px 48px',
+            padding: 'clamp(22px, 5vw, 40px) clamp(18px, 5vw, 48px)',
             borderRadius: '24px',
             background: isDark ? 'rgba(10,10,18,0.7)' : 'rgba(255,255,255,0.88)',
             backdropFilter: 'blur(24px)',
