@@ -177,7 +177,25 @@ export default function Navbar() {
                   }
                 }}
               >
-                {link.label}
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  {link.label}
+                  {link.id === 'possibilities' && (
+                    <span style={{
+                      fontSize: '9px',
+                      fontFamily: "'JetBrains Mono', monospace",
+                      fontWeight: 700,
+                      letterSpacing: '0.06em',
+                      padding: '2px 6px',
+                      borderRadius: '99px',
+                      background: isDark ? 'rgba(167,139,250,0.16)' : 'rgba(99,102,241,0.12)',
+                      border: `1px solid ${isDark ? 'rgba(167,139,250,0.38)' : 'rgba(99,102,241,0.3)'}`,
+                      color: isDark ? '#c4b5fd' : '#4f46e5',
+                      textTransform: 'uppercase',
+                    }}>
+                      Soon
+                    </span>
+                  )}
+                </span>
                 {isActive && (
                   <span style={{
                     position: 'absolute', bottom: '4px', left: '50%',
