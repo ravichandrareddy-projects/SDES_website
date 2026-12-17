@@ -2,7 +2,7 @@
 set -euo pipefail
 
 echo "=================================================="
-echo "  SDES V3 — macOS 1-Click Build & Install"
+echo "  SDES V3 — macOS Installer"
 echo "=================================================="
 
 if [ "$(uname -s)" != "Darwin" ]; then
@@ -10,70 +10,84 @@ if [ "$(uname -s)" != "Darwin" ]; then
   exit 1
 fi
 
-# 1. Xcode Command Line Tools
-if ! xcode-select -p >/dev/null 2>&1; then
-  echo "[1/5] Installing Xcode Command Line Tools..."
-  xcode-select --install || true
-  echo "Please finish the Xcode Command Line Tools prompt, then re-run this installer."
+BASE_URL="${SDES_SITE_URL:-https://raw.githubusercontent.com/ravichandrareddy-projects/SDES_website/main/public}"
+DMG_URL="$BASE_URL/SDES_V3_macos.dmg"
+TMP_DIR="$(mktemp -d)"
+MOUNT_DIR=""
+
+cleanup() {
+  if [ -n "$MOUNT_DIR" ] && [ -d "$MOUNT_DIR" ]; then
+    hdiutil detach "$MOUNT_DIR" -quiet || true
+  fi
+  rm -rf "$TMP_DIR"
+}
+trap cleanup EXIT
+
+# 1. Preferred path: install prebuilt SDES_V3_macos.dmg if hosted
+echo "[1/3] Checking for prebuilt macOS package..."
+if curl -fsSL "$DMG_URL" -o "$TMP_DIR/SDES_V3.dmg" 2>/dev/null; then
+  echo "[2/3] Mounting SDES_V3.dmg..."
+  MOUNT_DIR="$(hdiutil attach "$TMP_DIR/SDES_V3.dmg" -nobrowse | awk 'END{print $NF}')"
+  APP_BUNDLE="$(find "$MOUNT_DIR" -maxdepth 2 -name "*.app" | head -n 1)"
+  if [ -n "$APP_BUNDLE" ] && [ -d "$APP_BUNDLE" ]; then
+    echo "[3/3] Installing into /Applications..."
+    rm -rf "/Applications/SDES V3.app"
+    ditto "$APP_BUNDLE" "/Applications/SDES V3.app"
+    echo "Done! Launching SDES V3..."
+    open "/Applications/SDES V3.app"
+    exit 0
+  fi
+fi
+
+# 2. Local build fallback (when run inside a local desktop workspace folder)
+BUILD_DIR="${SDES_LOCAL_DIR:-}"
+if [ -z "$BUILD_DIR" ] && [ -f "./src-tauri/tauri.conf.json" ]; then
+  BUILD_DIR="$(pwd)"
+elif [ -z "$BUILD_DIR" ] && [ -f "$HOME/sdes/src-tauri/tauri.conf.json" ]; then
+  BUILD_DIR="$HOME/sdes"
+fi
+
+if [ -z "$BUILD_DIR" ]; then
+  echo "Prebuilt SDES_V3_macos.dmg is not published yet on this site."
+  echo "Run this installer once SDES_V3_macos.dmg is uploaded, or set SDES_LOCAL_DIR to a local project directory."
   exit 1
 fi
 
-# 2. Homebrew (optional helper for Node)
-if ! command -v brew >/dev/null 2>&1 && [ -x /opt/homebrew/bin/brew ]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-elif ! command -v brew >/dev/null 2>&1 && [ -x /usr/local/bin/brew ]; then
-  eval "$(/usr/local/bin/brew shellenv)"
+if ! xcode-select -p >/dev/null 2>&1; then
+  echo "Installing Xcode Command Line Tools..."
+  xcode-select --install || true
+  echo "Finish the Xcode prompt, then re-run this installer."
+  exit 1
 fi
 
-# 3. Node.js & pnpm
+if ! command -v brew >/dev/null 2>&1; then
+  [ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
+  [ -x /usr/local/bin/brew ] && eval "$(/usr/local/bin/brew shellenv)"
+fi
 if ! command -v node >/dev/null 2>&1; then
-  echo "[2/5] Installing Node.js via Homebrew..."
-  if ! command -v brew >/dev/null 2>&1; then
-    echo "Homebrew not found. Installing Homebrew first..."
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-    [ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
-    [ -x /usr/local/bin/brew ] && eval "$(/usr/local/bin/brew shellenv)"
-  fi
+  echo "Installing Node.js..."
   brew install node
 fi
-
 if ! command -v pnpm >/dev/null 2>&1; then
-  echo "[2/5] Installing pnpm..."
   npm install -g pnpm
 fi
-
-# 4. Rust toolchain
-if ! command -v cargo >/dev/null 2>&1; then
-  echo "[3/5] Installing Rust toolchain..."
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-fi
-if [ -f "$HOME/.cargo/env" ]; then
+if ! command -v cargo >/dev/null 2>&1 && [ -f "$HOME/.cargo/env" ]; then
   # shellcheck disable=SC1091
   source "$HOME/.cargo/env"
 fi
 
-# 5. Clone or update SDES_desktop and build macOS bundle
-INSTALL_DIR="$HOME/SDES_desktop"
-if [ -d "$INSTALL_DIR/.git" ]; then
-  echo "[4/5] Updating existing SDES_desktop repository..."
-  git -C "$INSTALL_DIR" pull --ff-only
-else
-  echo "[4/5] Cloning SDES_desktop repository..."
-  git clone https://github.com/ravichandrareddy-projects/SDES_desktop.git "$INSTALL_DIR"
-fi
-
-cd "$INSTALL_DIR"
-echo "[5/5] Building SDES V3.app for macOS..."
+cd "$BUILD_DIR"
+echo "[2/3] Building SDES V3.app..."
 pnpm install
 pnpm tauri build
 
-APP_SRC="$INSTALL_DIR/src-tauri/target/release/bundle/macos/SDES V3.app"
+APP_SRC="$BUILD_DIR/src-tauri/target/release/bundle/macos/SDES V3.app"
 if [ -d "$APP_SRC" ]; then
-  echo "Installing SDES V3.app into /Applications..."
+  echo "[3/3] Installing SDES V3.app into /Applications..."
   rm -rf "/Applications/SDES V3.app"
   ditto "$APP_SRC" "/Applications/SDES V3.app"
   echo "Done! Launching SDES V3..."
   open "/Applications/SDES V3.app"
 else
-  echo "Build finished! Check: $INSTALL_DIR/src-tauri/target/release/bundle/"
+  echo "Build finished! Check: $BUILD_DIR/src-tauri/target/release/bundle/"
 fi

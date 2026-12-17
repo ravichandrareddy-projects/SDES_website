@@ -11,6 +11,7 @@ interface DownloadCardProps {
   buttonText: string;
   disabled?: boolean;
   downloadUrl?: string;
+  onClick?: () => void;
 }
 
 export default function DownloadCard({
@@ -22,6 +23,7 @@ export default function DownloadCard({
   buttonText,
   disabled = false,
   downloadUrl,
+  onClick,
 }: DownloadCardProps) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
@@ -29,6 +31,8 @@ export default function DownloadCard({
 
   const renderButton = () => (
     <button
+      type="button"
+      onClick={onClick}
       style={{
         width: '100%',
         padding: '13px 20px',
@@ -216,7 +220,9 @@ export default function DownloadCard({
 
         {/* Button */}
         {isAvailable ? (
-          downloadUrl ? (
+          onClick ? (
+            renderButton()
+          ) : downloadUrl ? (
             <a href={downloadUrl} download style={{ width: '100%', textDecoration: 'none', display: 'block' }}>
               {renderButton()}
             </a>

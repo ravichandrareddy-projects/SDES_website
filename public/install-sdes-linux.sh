@@ -32,8 +32,7 @@ elif command -v zypper >/dev/null 2>&1; then
   sudo zypper install -y "$PKG"
 else
   echo "Could not find apt-get, dnf, or zypper."
-  echo "Download manually from the website or build from source:"
-  echo "  git clone https://github.com/ravichandrareddy-projects/SDES_desktop.git"
+  echo "Please download the .deb or .rpm package directly from the SDES Download modal."
   exit 1
 fi
 

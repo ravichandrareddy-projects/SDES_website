@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Monitor, Apple, Terminal, Globe, Smartphone, Copy, Check } from 'lucide-react';
+import { Monitor, Apple, Terminal, Globe, Smartphone } from 'lucide-react';
 import { Routes, Route } from 'react-router-dom';
 
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import GlobalBackground from './components/GlobalBackground';
 import DownloadCard from './components/DownloadCard';
+import DownloadModal, { type DownloadPlatform } from './components/DownloadModal';
 import Hero from './components/Hero';
 import WorkflowSection from './components/WorkflowSection';
 import CanvasSequence from './components/CanvasSequence';
@@ -91,85 +92,12 @@ function TextSection({ badge, badgeColor, title, accentWord, accentColor, paragr
   );
 }
 
-function CommandSnippet({
-  label,
-  cmd,
-  extra,
-  accent,
-  isDark,
-}: {
-  label: string;
-  cmd: string;
-  extra: string;
-  accent: string;
-  isDark: boolean;
-}) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = () => {
-    void navigator.clipboard?.writeText(cmd).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    });
-  };
-
-  return (
-    <div style={{
-      padding: '20px', borderRadius: '14px',
-      background: isDark ? 'rgba(10,10,18,0.72)' : 'rgba(255,255,255,0.88)',
-      border: `1px solid ${isDark ? `${accent}30` : `${accent}45`}`,
-      backdropFilter: 'blur(12px)',
-      transition: 'all 0.2s ease',
-      display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '10px',
-    }}>
-      <div style={{
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px',
-      }}>
-        <div style={{
-          fontFamily: "'JetBrains Mono', monospace", fontSize: '10px',
-          fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase',
-          color: accent, display: 'flex', alignItems: 'center', gap: '6px',
-        }}>
-          <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: accent, boxShadow: `0 0 6px ${accent}` }} />
-          {label}
-        </div>
-        <button
-          type="button"
-          onClick={handleCopy}
-          style={{
-            display: 'inline-flex', alignItems: 'center', gap: '4px',
-            padding: '4px 9px', borderRadius: '6px', cursor: 'pointer',
-            fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', fontWeight: 700,
-            background: copied ? `${accent}22` : (isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.07)'),
-            border: `1px solid ${copied ? `${accent}55` : (isDark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.14)')}`,
-            color: copied ? accent : (isDark ? '#cbd5e1' : '#334155'),
-          }}
-        >
-          {copied ? <Check size={11} /> : <Copy size={11} />}
-          {copied ? 'Copied' : 'Copy'}
-        </button>
-      </div>
-      <code style={{
-        display: 'block', padding: '10px 12px', borderRadius: '8px',
-        background: isDark ? 'rgba(0,0,0,0.48)' : 'rgba(15,23,42,0.94)',
-        color: '#e2e8f0', fontFamily: "'JetBrains Mono', monospace",
-        fontSize: '11.5px', lineHeight: 1.5, overflowX: 'auto', whiteSpace: 'nowrap',
-      }}>
-        $ {cmd}
-      </code>
-      <p style={{ fontSize: '11px', color: isDark ? '#94a3b8' : '#64748b', fontFamily: "'Inter', sans-serif", margin: 0 }}>
-        {extra}
-      </p>
-    </div>
-  );
-}
-
 function Home() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const CYAN = '#00f0ff';
   const PINK = '#ff0055';
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  const [selectedPlatform, setSelectedPlatform] = useState<DownloadPlatform | null>(null);
 
   return (
     <div style={{
@@ -223,7 +151,7 @@ function Home() {
           Let SDES build the discipline.
         </p>
 
-        {/* Primary Desktop Platforms: Windows, Linux, macOS (1-file download each) */}
+        {/* Primary Desktop Platforms: Windows, Linux, macOS (clean cards — click opens dedicated OS download & commands) */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
@@ -235,26 +163,26 @@ function Home() {
             status="AVAILABLE"
             icon={Monitor}
             accentColor={CYAN}
-            buttonText="Download Windows (.exe)"
-            downloadUrl="/SDES_V3_Setup.exe"
+            buttonText="Download for Windows"
+            onClick={() => setSelectedPlatform('windows')}
           />
           <DownloadCard
-            title="Linux (.deb / .rpm)"
-            subtitle="Native 1-file Debian/Ubuntu (.deb) installer. RHEL/Fedora (.rpm) & 1-line terminal commands below."
+            title="Linux"
+            subtitle="Native 64-bit .deb & .rpm packages with dedicated Ubuntu, Debian, RHEL & Fedora install commands."
             status="AVAILABLE"
             icon={Terminal}
             accentColor="#22c55e"
-            buttonText="Download Linux (.deb)"
-            downloadUrl="/SDES_V3_amd64.deb"
+            buttonText="Download for Linux"
+            onClick={() => setSelectedPlatform('linux')}
           />
           <DownloadCard
             title="macOS (MacBook)"
-            subtitle="1-file macOS installer (.command) — builds & installs SDES V3.app into /Applications on Apple Silicon & Intel."
+            subtitle="1-click macOS installer — installs SDES V3.app into /Applications on Apple Silicon & Intel."
             status="AVAILABLE"
             icon={Apple}
             accentColor="#a78bfa"
-            buttonText="Download Mac (.command)"
-            downloadUrl="/install-sdes-mac.command"
+            buttonText="Download for macOS"
+            onClick={() => setSelectedPlatform('macos')}
           />
         </div>
 
@@ -262,7 +190,7 @@ function Home() {
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-          gap: '24px', maxWidth: '848px', width: '100%', marginBottom: '52px',
+          gap: '24px', maxWidth: '848px', width: '100%', marginBottom: '56px',
         }}>
           <DownloadCard
             title="Browser Extension"
@@ -284,85 +212,12 @@ function Home() {
           />
         </div>
 
-        {/* Terminal Install Commands (Linux & macOS) */}
-        <div style={{
-          maxWidth: '1120px', width: '100%', marginBottom: '56px',
-        }}>
-          <div style={{
-            textAlign: 'center', marginBottom: '20px',
-            fontFamily: "'JetBrains Mono', monospace", fontSize: '11px',
-            fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase',
-            color: isDark ? '#94a3b8' : '#475569',
-          }}>
-            Terminal Quick-Install Commands — Linux &amp; macOS
-          </div>
-          <div style={{
-            display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '16px',
-          }}>
-            {[
-              {
-                label: 'Linux — Debian / Ubuntu / Mint (.deb)',
-                cmd: `curl -fLO ${origin}/SDES_V3_amd64.deb && sudo apt install -y ./SDES_V3_amd64.deb`,
-                extra: 'Or click Download Linux (.deb) above and run: sudo apt install ./SDES_V3_amd64.deb',
-                accent: '#22c55e',
-              },
-              {
-                label: 'Linux — RHEL / Fedora / Rocky (.rpm)',
-                cmd: `curl -fLO ${origin}/SDES_V3_x86_64.rpm && sudo dnf install -y ./SDES_V3_x86_64.rpm`,
-                extra: 'For openSUSE: sudo zypper install ./SDES_V3_x86_64.rpm',
-                accent: '#22c55e',
-              },
-              {
-                label: 'Linux — Auto-Detect Distro (1-Line)',
-                cmd: `curl -fsSL ${origin}/install-sdes-linux.sh | SDES_SITE_URL="${origin}" bash`,
-                extra: 'Automatically detects apt, dnf, or zypper and installs the matching package',
-                accent: '#22c55e',
-              },
-              {
-                label: 'macOS — 1-Line Terminal Installer',
-                cmd: `curl -fsSL ${origin}/install-sdes-mac.command | bash`,
-                extra: 'Or double-click the downloaded install-sdes-mac.command (run chmod +x if prompted)',
-                accent: '#a78bfa',
-              },
-              {
-                label: 'macOS — Manual Source Build',
-                cmd: 'git clone https://github.com/ravichandrareddy-projects/SDES_desktop.git && cd SDES_desktop && pnpm install && pnpm tauri build',
-                extra: 'Requires Xcode Command Line Tools, Node/pnpm, and Rust — outputs SDES V3.app & .dmg',
-                accent: '#a78bfa',
-              },
-            ].map((item) => (
-              <CommandSnippet
-                key={item.label}
-                label={item.label}
-                cmd={item.cmd}
-                extra={item.extra}
-                accent={item.accent}
-                isDark={isDark}
-              />
-            ))}
-          </div>
-        </div>
+        <DownloadModal
+          platform={selectedPlatform}
+          onClose={() => setSelectedPlatform(null)}
+        />
 
         <div style={{ width: '100%', maxWidth: '500px', height: '1px', background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.08)', marginBottom: '40px' }} />
-        <div style={{
-          marginBottom: '32px', padding: '14px 22px', borderRadius: '12px',
-          border: `1px dashed ${isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)'}`,
-          fontFamily: "'JetBrains Mono', monospace", fontSize: '11.5px',
-          color: isDark ? '#94a3b8' : '#475569', textAlign: 'center', lineHeight: 1.9,
-        }}>
-          SOURCE REPOSITORY &amp; RELEASES —{' '}
-          <a
-            href="https://github.com/ravichandrareddy-projects/SDES_desktop"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ color: CYAN, textDecoration: 'underline' }}
-          >
-            github.com/ravichandrareddy-projects/SDES_desktop
-          </a>
-          <br />
-          <code style={{ color: isDark ? '#cbd5e1' : '#334155' }}>pnpm install &amp;&amp; pnpm tauri build</code>
-          <br />Outputs native installers: Windows (.exe / .msi) · Linux (.deb / .rpm) · macOS (.app / .dmg)
-        </div>
         <p style={{ color: isDark ? '#64748b' : '#64748b', textAlign: 'center', maxWidth: '520px', lineHeight: '2.0', fontSize: '15px', fontFamily: "'Inter', sans-serif" }}>
           The difference between dreams and achievements is not talent. Not time. Not luck.<br />
           It is execution — disciplined, enforced, and repeated until it becomes who you are.
