@@ -21,16 +21,22 @@ const steps: Step[] = [
     title: 'Download SDES Packages',
     badge: 'Acquisition',
     color: '#00f0ff',
-    desc: 'Get the desktop app installer and web enforcer extension ZIP.',
-    detail: 'Visit the download section on our homepage. Download SDES_V3_Setup.exe for system-level lockdown and sdes-browser-extension.zip for web blocking across Chrome, Edge, and Brave.',
+    desc: 'Pick your OS installer (Windows, Linux, or macOS) and the Browser Extension ZIP.',
+    detail: 'Download SDES_V3_Setup.exe (Windows), SDES_V3_amd64.deb / SDES_V3_x86_64.rpm (Linux), or install-sdes-mac.command (macOS) along with sdes-browser-extension.zip for web blocking.',
   },
   {
     num: '02',
-    title: 'Run Desktop Installer',
+    title: 'Install SDES on Windows, Linux, or macOS',
     badge: 'Installation',
     color: '#a5b4fc',
-    desc: 'Run as Administrator for full kernel & process level access.',
-    detail: 'Double-click SDES_V3_Setup.exe. When Windows UAC prompts, select "Run as Administrator". This allows the Rust core backend to monitor forbidden process trees and enforce host file/DNS filtering.',
+    desc: 'Run the 1-file installer or paste the terminal command for your OS.',
+    detail: 'Follow the instructions for your operating system:',
+    extraList: [
+      'Windows: Double-click SDES_V3_Setup.exe and approve Administrator access for process & host enforcement.',
+      'Linux (Debian/Ubuntu): sudo apt install -y ./SDES_V3_amd64.deb',
+      'Linux (RHEL/Fedora): sudo dnf install -y ./SDES_V3_x86_64.rpm',
+      'macOS (Terminal 1-liner or double-click install-sdes-mac.command): chmod +x install-sdes-mac.command && ./install-sdes-mac.command',
+    ],
   },
   {
     num: '03',
@@ -116,7 +122,7 @@ export default function SetupGuidePage() {
             color: textColor, fontSize: '1.1rem', lineHeight: 1.7,
             maxWidth: '640px', margin: '0 auto',
           }}>
-            Step-by-step instructions to install the Windows Desktop Agent, load & keep the Chrome Web Enforcer, and sync your Mobile Companion.
+            Step-by-step instructions to install the Windows, Linux, or macOS Desktop Agent, load &amp; keep the Chrome Web Enforcer, and sync your Mobile Companion.
           </p>
         </motion.div>
 
@@ -150,6 +156,50 @@ export default function SetupGuidePage() {
               </div>
               <div style={{ fontSize: '13px', color: textColor, marginTop: '2px' }}>
                 Windows 10 / 11 Installer
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="/SDES_V3_amd64.deb"
+            download
+            style={{
+              padding: '24px', borderRadius: '16px',
+              background: isDark ? 'rgba(34, 197, 94, 0.06)' : 'rgba(34, 197, 94, 0.06)',
+              border: '1px solid rgba(34, 197, 94, 0.25)',
+              textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '16px',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            <Download color="#22c55e" size={28} />
+            <div>
+              <div style={{ fontWeight: 800, color: headingColor, fontSize: '16px', fontFamily: "'Outfit', sans-serif" }}>
+                Download Linux (.deb)
+              </div>
+              <div style={{ fontSize: '13px', color: textColor, marginTop: '2px' }}>
+                Debian / Ubuntu (or .rpm from Home)
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="/install-sdes-mac.command"
+            download
+            style={{
+              padding: '24px', borderRadius: '16px',
+              background: isDark ? 'rgba(167, 139, 250, 0.06)' : 'rgba(139, 92, 246, 0.06)',
+              border: '1px solid rgba(167, 139, 250, 0.25)',
+              textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '16px',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            <Download color="#a78bfa" size={28} />
+            <div>
+              <div style={{ fontWeight: 800, color: headingColor, fontSize: '16px', fontFamily: "'Outfit', sans-serif" }}>
+                Download Mac (.command)
+              </div>
+              <div style={{ fontSize: '13px', color: textColor, marginTop: '2px' }}>
+                macOS 1-File Installer
               </div>
             </div>
           </a>
