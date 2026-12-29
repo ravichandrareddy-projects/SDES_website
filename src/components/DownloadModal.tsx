@@ -1,7 +1,32 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, Copy, Check, Monitor, Terminal, Apple } from 'lucide-react';
+import { X, Download, Copy, Check, Monitor, Terminal, Apple, ShieldCheck, KeyRound } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+
+const TESTER_ACCESS_HASHES = new Set<string>([
+  '4c0db386e3cd227e56c4f691e7692aa9eb836567c4e7bca9cb051a16788991c7',
+  '43d59aa31f3e98c3cf6a261521b2ae41e42325cd9742e904d6237568e674a176',
+  'e9998091c3783467aab396249512d305540c62687697a5cd5307aa6235cd2d29',
+  '18c53e8de859329f87be8a4802d6b7571cf1f9c361fada4249dfdf331facd32a',
+  '71d614bc3295d40ddea61f31b32174fadcf3001cb0c686ada6a6b86c1711f642',
+  'fa348dcecbf808e2c20445939647e4f0ba2cc9915a8b8f0b968cfb01082e8bae',
+]);
+
+const WEBSITE_TESTER_KEY = 'sdes_website_tester_hash';
+
+function formatTesterCode(raw: string): string {
+  const clean = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  const parts = clean.match(/.{1,4}/g) ?? [];
+  return parts.join('-');
+}
+
+async function sha256Hex(text: string): Promise<string> {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest))
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('');
+}
 
 export type DownloadPlatform = 'windows' | 'linux' | 'macos';
 
@@ -32,6 +57,44 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
   const isDark = theme === 'dark';
   const [selectedId, setSelectedId] = useState<string>('');
   const [copied, setCopied] = useState(false);
+  const [testerUnlocked, setTesterUnlocked] = useState<boolean>(() => {
+    try {
+      const saved = window.localStorage.getItem(WEBSITE_TESTER_KEY);
+      return !!saved && TESTER_ACCESS_HASHES.has(saved);
+    } catch {
+      return false;
+    }
+  });
+  const [codeInput, setCodeInput] = useState('');
+  const [codeError, setCodeError] = useState<string | null>(null);
+  const [verifyingCode, setVerifyingCode] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState<boolean>(false);
+
+  const handleVerifyCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const normalized = formatTesterCode(codeInput);
+    if (normalized.length !== 14) {
+      setCodeError('Enter a valid 12-character code (XXXX-XXXX-XXXX)');
+      return;
+    }
+    setVerifyingCode(true);
+    setCodeError(null);
+    try {
+      const hash = await sha256Hex(normalized);
+      if (TESTER_ACCESS_HASHES.has(hash)) {
+        try {
+          window.localStorage.setItem(WEBSITE_TESTER_KEY, hash);
+        } catch {}
+        setTesterUnlocked(true);
+      } else {
+        setCodeError('Invalid tester access code');
+      }
+    } catch {
+      setCodeError('Verification failed — please try again');
+    } finally {
+      setVerifyingCode(false);
+    }
+  };
 
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
 
@@ -249,10 +312,164 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
             </div>
           )}
 
+          {!testerUnlocked ? (
+            <form
+              onSubmit={e => void handleVerifyCode(e)}
+              style={{
+                padding: '18px',
+                borderRadius: '14px',
+                background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.04)',
+                border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.12)'}`,
+                marginBottom: '14px',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+                <ShieldCheck size={16} color={cfg.accent} />
+                <span style={{
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: '13.5px',
+                  fontWeight: 700,
+                  color: isDark ? '#ffffff' : '#0f172a',
+                }}>
+                  Tester Access Code Required
+                </span>
+              </div>
+              <p style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: '12.5px',
+                lineHeight: 1.5,
+                margin: '0 0 12px',
+                color: isDark ? '#94a3b8' : '#475569',
+              }}>
+                Enter your 12-character tester code (<code>XXXX-XXXX-XXXX</code>) to unlock {cfg.title.replace('Download for ', '')} builds.
+              </p>
+              <div style={{ position: 'relative', marginBottom: '10px' }}>
+                <KeyRound
+                  size={15}
+                  color={isDark ? '#64748b' : '#94a3b8'}
+                  style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
+                />
+                <input
+                  autoFocus
+                  type="text"
+                  value={codeInput}
+                  onChange={e => {
+                    setCodeInput(formatTesterCode(e.target.value));
+                    if (codeError) setCodeError(null);
+                  }}
+                  placeholder="XXXX-XXXX-XXXX"
+                  maxLength={14}
+                  spellCheck={false}
+                  autoComplete="off"
+                  style={{
+                    width: '100%',
+                    padding: '11px 12px 11px 36px',
+                    borderRadius: '10px',
+                    background: isDark ? 'rgba(0,0,0,0.45)' : '#ffffff',
+                    border: `1.5px solid ${codeError ? '#ef4444' : `${cfg.accent}55`}`,
+                    color: isDark ? '#ffffff' : '#0f172a',
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: '14px',
+                    fontWeight: 700,
+                    letterSpacing: '0.12em',
+                    outline: 'none',
+                    boxSizing: 'border-box',
+                  }}
+                />
+              </div>
+              {codeError && (
+                <div style={{ color: '#ef4444', fontSize: '12px', fontWeight: 600, marginBottom: '10px', fontFamily: "'Inter', sans-serif" }}>
+                  {codeError}
+                </div>
+              )}
+              <button
+                type="submit"
+                disabled={verifyingCode}
+                style={{
+                  width: '100%',
+                  padding: '12px 18px',
+                  borderRadius: '10px',
+                  border: 'none',
+                  cursor: verifyingCode ? 'wait' : 'pointer',
+                  fontFamily: "'Inter', sans-serif",
+                  fontWeight: 700,
+                  fontSize: '13.5px',
+                  background: isDark ? '#ffffff' : '#0f172a',
+                  color: isDark ? '#000000' : '#ffffff',
+                }}
+              >
+                {verifyingCode ? 'Verifying…' : 'Unlock Downloads'}
+              </button>
+            </form>
+          ) : (
+            <>
+          {/* Privacy Policy, Monitoring Disclosure & Terms */}
+          <div style={{
+            padding: '14px 16px',
+            borderRadius: '14px',
+            background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.04)',
+            border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.12)'}`,
+            marginBottom: '14px',
+          }}>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '7px',
+              marginBottom: '8px',
+              fontFamily: "'Inter', sans-serif",
+              fontSize: '12.5px',
+              fontWeight: 700,
+              color: isDark ? '#ffffff' : '#0f172a',
+            }}>
+              <ShieldCheck size={15} color={cfg.accent} />
+              Privacy Policy &amp; Terms (Required Before Download)
+            </div>
+            <div style={{
+              maxHeight: '126px',
+              overflowY: 'auto',
+              padding: '10px 12px',
+              borderRadius: '9px',
+              background: isDark ? 'rgba(0,0,0,0.4)' : '#ffffff',
+              border: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.09)'}`,
+              fontFamily: "'Inter', sans-serif",
+              fontSize: '11.5px',
+              lineHeight: 1.55,
+              color: isDark ? '#cbd5e1' : '#334155',
+            }}>
+              <p style={{ margin: '0 0 6px' }}><strong>1. Local-First Privacy:</strong> Schedules, focus history, rules, and workspace snapshots stay locally on your device (SQLite). Passwords and API keys are protected with Argon2 and your OS secure store. SDES does not sell data, run ad trackers, log keystrokes, or record screenshots.</p>
+              <p style={{ margin: '0 0 6px' }}><strong>2. Local Focus Monitoring:</strong> To enforce active focus rules, SDES checks running apps and the active foreground window. Depending on Settings &gt; Focus Engine, it either closes blocked apps (<em>Close app</em>) or covers them with an overlay without closing them (<em>Block app</em>). The optional browser extension connects only to <code>127.0.0.1:4721</code>.</p>
+              <p style={{ margin: '0 0 6px' }}><strong>3. Optional BYOK AI &amp; Mobile Pairing:</strong> AI requests go to your chosen provider only when you provide an API key and invoke AI features. Android pairing is optional over your local network.</p>
+              <p style={{ margin: 0 }}><strong>4. Pre-Release License &amp; Control:</strong> Provided as-is for authorized tester evaluation. You can pause rules, clear local data, or uninstall anytime via Windows Settings &gt; Installed Apps. The full Privacy Policy &amp; EULA is also shown inside the Windows installer before setup.</p>
+            </div>
+            <label style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '9px',
+              marginTop: '10px',
+              cursor: 'pointer',
+              fontFamily: "'Inter', sans-serif",
+              fontSize: '12px',
+              lineHeight: 1.4,
+              color: isDark ? '#e2e8f0' : '#1e293b',
+            }}>
+              <input
+                type="checkbox"
+                checked={acceptedTerms}
+                onChange={e => setAcceptedTerms(e.target.checked)}
+                style={{ marginTop: '2px', accentColor: cfg.accent, cursor: 'pointer' }}
+              />
+              <span>I have read and accept the Privacy Policy, Local Monitoring Disclosure, and Terms of Use.</span>
+            </label>
+          </div>
+
           {/* Direct 1-File Download CTA */}
           <a
-            href={activeOption.downloadUrl}
-            download
+            href={acceptedTerms ? activeOption.downloadUrl : undefined}
+            download={acceptedTerms ? true : undefined}
+            aria-disabled={!acceptedTerms}
+            onClick={e => {
+              if (!acceptedTerms) e.preventDefault();
+            }}
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -267,7 +484,9 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
               fontSize: '14px',
               background: isDark ? '#ffffff' : '#0f172a',
               color: isDark ? '#000000' : '#ffffff',
-              boxShadow: `0 8px 28px ${cfg.accent}25`,
+              boxShadow: acceptedTerms ? `0 8px 28px ${cfg.accent}25` : 'none',
+              opacity: acceptedTerms ? 1 : 0.45,
+              cursor: acceptedTerms ? 'pointer' : 'not-allowed',
               marginBottom: '18px',
             }}
           >
@@ -281,6 +500,8 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
             borderRadius: '14px',
             background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.04)',
             border: `1px solid ${isDark ? 'rgba(255,255,255,0.09)' : 'rgba(15,23,42,0.1)'}`,
+            opacity: acceptedTerms ? 1 : 0.45,
+            pointerEvents: acceptedTerms ? 'auto' : 'none',
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
               <span style={{
@@ -339,6 +560,8 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
               {activeOption.note}
             </p>
           </div>
+            </>
+          )}
         </motion.div>
       </motion.div>
     </AnimatePresence>
