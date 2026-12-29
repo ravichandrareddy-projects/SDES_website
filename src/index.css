@@ -296,3 +296,32 @@ h1, h2, h3, h4, h5, h6 {
   opacity: 0.6;
 }
 
+@keyframes sdes-e-blink {
+  0%, 100% {
+    color: #ff1e38;
+    opacity: 1;
+    text-shadow: 0 0 8px rgba(255, 30, 56, 0.95), 0 0 18px rgba(255, 30, 56, 0.75), 0 0 30px rgba(255, 30, 56, 0.45);
+  }
+  45% {
+    color: #ff5568;
+    opacity: 1;
+    text-shadow: 0 0 12px rgba(255, 65, 88, 1), 0 0 24px rgba(255, 30, 56, 0.9), 0 0 38px rgba(255, 30, 56, 0.6);
+  }
+  58% {
+    color: #c81028;
+    opacity: 0.48;
+    text-shadow: 0 0 3px rgba(255, 30, 56, 0.25);
+  }
+  70% {
+    color: #ff2640;
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(255, 38, 64, 0.95), 0 0 22px rgba(255, 30, 56, 0.75);
+  }
+}
+
+.sdes-logo-letter-e {
+  color: #ff1e38;
+  display: inline-block;
+  animation: sdes-e-blink 1.4s ease-in-out infinite;
+}
+
