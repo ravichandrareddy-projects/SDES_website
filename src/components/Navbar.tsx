@@ -156,8 +156,23 @@ export default function Navbar() {
         {/* ── Logo ── */}
         <button
           onClick={() => handleNav(navLinks[0])}
-          style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '9px', background: 'none', border: 'none', cursor: 'pointer', padding: 0, flexShrink: 0 }}
         >
+          <img
+            src="/sdes-logo.png"
+            alt="SDES Logo"
+            width={isMobile ? 26 : 30}
+            height={isMobile ? 26 : 30}
+            style={{
+              width: isMobile ? '26px' : '30px',
+              height: isMobile ? '26px' : '30px',
+              borderRadius: '8px',
+              objectFit: 'cover',
+              display: 'block',
+              flexShrink: 0,
+              boxShadow: isDark ? '0 0 12px rgba(6,182,212,0.28)' : '0 2px 8px rgba(15,23,42,0.18)',
+            }}
+          />
           <span
             style={{
               fontFamily: "'Outfit', sans-serif",
