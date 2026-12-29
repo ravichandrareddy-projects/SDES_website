@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle2, LogOut, Mail, Lock, User, ArrowLeft, AlertCircle } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import SdesWordmark from '../components/SdesWordmark';
@@ -67,6 +67,7 @@ async function fetchSupabaseUser(accessToken: string): Promise<{
 export default function LoginPage() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
+  const navigate = useNavigate();
   const configured = isSupabaseConfigured();
 
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
@@ -100,6 +101,18 @@ export default function LoginPage() {
     return true;
   };
 
+  const finishWebLogin = (sess: WebAuthSession) => {
+    if (forwardToDesktop(sess)) return;
+    try {
+      const next = window.sessionStorage.getItem('sdes_after_login');
+      if (next === 'download') {
+        window.sessionStorage.removeItem('sdes_after_login');
+        navigate('/');
+        setTimeout(() => document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' }), 180);
+      }
+    } catch {}
+  };
+
   useEffect(() => {
     const qs = new URLSearchParams(window.location.search);
     const cb = qs.get('callback') || '';
@@ -126,7 +139,7 @@ export default function LoginPage() {
           saveWebSession(sess);
           setSession(sess);
           window.history.replaceState({}, document.title, window.location.pathname);
-          forwardToDesktop(sess);
+          finishWebLogin(sess);
         })
         .catch((err) => {
           setError(err instanceof Error ? err.message : String(err));
@@ -207,7 +220,7 @@ export default function LoginPage() {
       };
       saveWebSession(sess);
       setSession(sess);
-      forwardToDesktop(sess);
+      finishWebLogin(sess);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {

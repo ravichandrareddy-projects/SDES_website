@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, Copy, Check, Monitor, Terminal, Apple, ShieldCheck, KeyRound } from 'lucide-react';
+import { X, Download, Copy, Check, Monitor, Terminal, Apple, ShieldCheck, KeyRound, LogIn } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import { loadWebSession, type WebAuthSession } from '../lib/supabaseConfig';
 
 const TESTER_ACCESS_HASHES = new Set<string>([
   '4c0db386e3cd227e56c4f691e7692aa9eb836567c4e7bca9cb051a16788991c7',
@@ -55,8 +57,20 @@ interface DownloadModalProps {
 export default function DownloadModal({ platform, onClose }: DownloadModalProps) {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
+  const navigate = useNavigate();
+  const [webUser, setWebUser] = useState<WebAuthSession | null>(() => loadWebSession());
   const [selectedId, setSelectedId] = useState<string>('');
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setWebUser(loadWebSession());
+    window.addEventListener('sdes-web-auth-changed', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('sdes-web-auth-changed', sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, []);
   const [testerUnlocked, setTesterUnlocked] = useState<boolean>(() => {
     try {
       const saved = window.localStorage.getItem(WEBSITE_TESTER_KEY);
@@ -311,7 +325,56 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
             </div>
           )}
 
-          {!testerUnlocked ? (
+          {!webUser ? (
+            <div
+              style={{
+                padding: '20px 18px',
+                borderRadius: '14px',
+                background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.04)',
+                border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.12)'}`,
+                textAlign: 'center',
+                marginBottom: '10px',
+              }}
+            >
+              <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 44, height: 44, borderRadius: 12, background: `${cfg.accent}1a`, border: `1px solid ${cfg.accent}44`, marginBottom: '12px' }}>
+                <LogIn size={20} color={cfg.accent} />
+              </div>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: '15px', fontWeight: 700, color: isDark ? '#ffffff' : '#0f172a', marginBottom: '6px' }}>
+                Sign In Required to Download
+              </div>
+              <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12.5px', lineHeight: 1.5, margin: '0 0 16px', color: isDark ? '#94a3b8' : '#475569' }}>
+                Please sign in or create a free SDES account first to download {cfg.title.replace('Download for ', '')} builds.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    window.sessionStorage.setItem('sdes_after_login', 'download');
+                  } catch {}
+                  onClose();
+                  navigate('/login');
+                }}
+                style={{
+                  width: '100%',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  padding: '12px 18px',
+                  borderRadius: '10px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontFamily: "'Inter', sans-serif",
+                  fontWeight: 700,
+                  fontSize: '13.5px',
+                  background: isDark ? '#ffffff' : '#0f172a',
+                  color: isDark ? '#000000' : '#ffffff',
+                }}
+              >
+                <LogIn size={15} /> Sign In / Create Free Account
+              </button>
+            </div>
+          ) : !testerUnlocked ? (
             <form
               onSubmit={e => void handleVerifyCode(e)}
               style={{
