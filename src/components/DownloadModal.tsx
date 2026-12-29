@@ -68,7 +68,6 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
   const [codeInput, setCodeInput] = useState('');
   const [codeError, setCodeError] = useState<string | null>(null);
   const [verifyingCode, setVerifyingCode] = useState(false);
-  const [acceptedTerms, setAcceptedTerms] = useState<boolean>(false);
 
   const handleVerifyCode = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -403,73 +402,10 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
             </form>
           ) : (
             <>
-          {/* Privacy Policy, Monitoring Disclosure & Terms */}
-          <div style={{
-            padding: '14px 16px',
-            borderRadius: '14px',
-            background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.04)',
-            border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.12)'}`,
-            marginBottom: '14px',
-          }}>
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '7px',
-              marginBottom: '8px',
-              fontFamily: "'Inter', sans-serif",
-              fontSize: '12.5px',
-              fontWeight: 700,
-              color: isDark ? '#ffffff' : '#0f172a',
-            }}>
-              <ShieldCheck size={15} color={cfg.accent} />
-              Privacy Policy &amp; Terms (Required Before Download)
-            </div>
-            <div style={{
-              maxHeight: '126px',
-              overflowY: 'auto',
-              padding: '10px 12px',
-              borderRadius: '9px',
-              background: isDark ? 'rgba(0,0,0,0.4)' : '#ffffff',
-              border: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.09)'}`,
-              fontFamily: "'Inter', sans-serif",
-              fontSize: '11.5px',
-              lineHeight: 1.55,
-              color: isDark ? '#cbd5e1' : '#334155',
-            }}>
-              <p style={{ margin: '0 0 6px' }}><strong>1. Local-First Privacy:</strong> Schedules, focus history, rules, and workspace snapshots stay locally on your device (SQLite). Passwords and API keys are protected with Argon2 and your OS secure store. SDES does not sell data, run ad trackers, log keystrokes, or record screenshots.</p>
-              <p style={{ margin: '0 0 6px' }}><strong>2. Local Focus Monitoring:</strong> To enforce active focus rules, SDES checks running apps and the active foreground window. Depending on Settings &gt; Focus Engine, it either closes blocked apps (<em>Close app</em>) or covers them with an overlay without closing them (<em>Block app</em>). The optional browser extension connects only to <code>127.0.0.1:4721</code>.</p>
-              <p style={{ margin: '0 0 6px' }}><strong>3. Optional BYOK AI &amp; Mobile Pairing:</strong> AI requests go to your chosen provider only when you provide an API key and invoke AI features. Android pairing is optional over your local network.</p>
-              <p style={{ margin: 0 }}><strong>4. Pre-Release License &amp; Control:</strong> Provided as-is for authorized tester evaluation. You can pause rules, clear local data, or uninstall anytime via Windows Settings &gt; Installed Apps. The full Privacy Policy &amp; EULA is also shown inside the Windows installer before setup.</p>
-            </div>
-            <label style={{
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: '9px',
-              marginTop: '10px',
-              cursor: 'pointer',
-              fontFamily: "'Inter', sans-serif",
-              fontSize: '12px',
-              lineHeight: 1.4,
-              color: isDark ? '#e2e8f0' : '#1e293b',
-            }}>
-              <input
-                type="checkbox"
-                checked={acceptedTerms}
-                onChange={e => setAcceptedTerms(e.target.checked)}
-                style={{ marginTop: '2px', accentColor: cfg.accent, cursor: 'pointer' }}
-              />
-              <span>I have read and accept the Privacy Policy, Local Monitoring Disclosure, and Terms of Use.</span>
-            </label>
-          </div>
-
           {/* Direct 1-File Download CTA */}
           <a
-            href={acceptedTerms ? activeOption.downloadUrl : undefined}
-            download={acceptedTerms ? true : undefined}
-            aria-disabled={!acceptedTerms}
-            onClick={e => {
-              if (!acceptedTerms) e.preventDefault();
-            }}
+            href={activeOption.downloadUrl}
+            download
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -484,15 +420,24 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
               fontSize: '14px',
               background: isDark ? '#ffffff' : '#0f172a',
               color: isDark ? '#000000' : '#ffffff',
-              boxShadow: acceptedTerms ? `0 8px 28px ${cfg.accent}25` : 'none',
-              opacity: acceptedTerms ? 1 : 0.45,
-              cursor: acceptedTerms ? 'pointer' : 'not-allowed',
-              marginBottom: '18px',
+              boxShadow: `0 8px 28px ${cfg.accent}25`,
+              cursor: 'pointer',
+              marginBottom: '12px',
             }}
           >
             <Download size={17} />
             {activeOption.fileLabel}
           </a>
+
+          <p style={{
+            margin: '0 0 16px',
+            textAlign: 'center',
+            fontFamily: "'Inter', sans-serif",
+            fontSize: '11.5px',
+            color: isDark ? 'rgba(148,163,184,0.8)' : '#64748b',
+          }}>
+            Privacy Policy &amp; Terms are shown during installation before setup.
+          </p>
 
           {/* Dedicated Terminal Command */}
           <div style={{
@@ -500,8 +445,6 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
             borderRadius: '14px',
             background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.04)',
             border: `1px solid ${isDark ? 'rgba(255,255,255,0.09)' : 'rgba(15,23,42,0.1)'}`,
-            opacity: acceptedTerms ? 1 : 0.45,
-            pointerEvents: acceptedTerms ? 'auto' : 'none',
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
               <span style={{
