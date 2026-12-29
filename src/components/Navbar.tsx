@@ -4,6 +4,7 @@ import { Sun, Moon, Menu, X } from 'lucide-react';
 import SdesWordmark from './SdesWordmark';
 import { useTheme } from '../context/ThemeContext';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { loadWebSession, type WebAuthSession } from '../lib/supabaseConfig';
 
 const navLinks = [
   { id: 'home',          label: 'Home',                  section: 'hero',      route: '/' },
@@ -25,6 +26,17 @@ export default function Navbar() {
   const isDark = theme === 'dark';
   const navigate = useNavigate();
   const location = useLocation();
+  const [webUser, setWebUser] = useState<WebAuthSession | null>(() => loadWebSession());
+
+  useEffect(() => {
+    const sync = () => setWebUser(loadWebSession());
+    window.addEventListener('sdes-web-auth-changed', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('sdes-web-auth-changed', sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, []);
 
   useEffect(() => {
     const onResize = () => {
@@ -285,6 +297,29 @@ export default function Navbar() {
             }}
           >
             {isDark ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate('/login')}
+            style={{
+              padding: isMobile ? '7px 11px' : '8px 14px',
+              borderRadius: '10px',
+              background: webUser
+                ? 'rgba(34,197,94,0.16)'
+                : (isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)'),
+              border: webUser
+                ? '1px solid rgba(74,222,128,0.45)'
+                : (isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(15,23,42,0.14)'),
+              color: webUser ? '#4ade80' : (isDark ? '#e2e8f0' : '#0f172a'),
+              fontFamily: "'Inter', sans-serif",
+              fontWeight: 700,
+              fontSize: isMobile ? '12px' : '13px',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {webUser ? webUser.displayName.split(' ')[0] : 'Sign In'}
           </button>
 
           <button

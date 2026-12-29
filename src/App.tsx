@@ -14,6 +14,7 @@ import Navbar from './components/Navbar';
 import SdesWordmark from './components/SdesWordmark';
 import SetupGuidePage from './pages/SetupGuidePage';
 import PossibilitiesPage from './pages/PossibilitiesPage';
+import LoginPage from './pages/LoginPage';
 
 
 function SectionBadge({ text, color }: { text: string; color: string }) {
@@ -244,6 +245,7 @@ function AppContent() {
         <Route path="/" element={<Home />} />
         <Route path="/setup" element={<SetupGuidePage />} />
         <Route path="/possibilities" element={<PossibilitiesPage />} />
+        <Route path="/login" element={<LoginPage />} />
       </Routes>
 
 
