@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import ParticleCanvas from './ParticleCanvas';
 import { ChevronDown, Monitor, Globe } from 'lucide-react';
+import SdesWordmark from './SdesWordmark';
 import { useTheme } from '../context/ThemeContext';
 
 const CYAN = '#00f0ff';
@@ -78,7 +79,7 @@ export default function Hero() {
             color: isDark ? '#ffffff' : '#1e293b'
           }}
         >
-          SDES V3: The Relentless <br />
+          <SdesWordmark /> V3: The Relentless <br />
           <span style={{ color: isDark ? CYAN : '#4f46e5' }}>Focus Engine</span>
           {' '}&amp; Digital Bodyguard
         </motion.h1>

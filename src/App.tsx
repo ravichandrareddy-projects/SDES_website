@@ -11,6 +11,7 @@ import Hero from './components/Hero';
 import WorkflowSection from './components/WorkflowSection';
 import CanvasSequence from './components/CanvasSequence';
 import Navbar from './components/Navbar';
+import SdesWordmark from './components/SdesWordmark';
 import SetupGuidePage from './pages/SetupGuidePage';
 import PossibilitiesPage from './pages/PossibilitiesPage';
 
@@ -230,7 +231,6 @@ function Home() {
 function AppContent() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const CYAN = '#00f0ff';
 
   return (
     <main style={{
@@ -258,10 +258,10 @@ function AppContent() {
           fontSize: '32px', letterSpacing: '-0.02em', marginBottom: '16px',
           color: isDark ? '#ffffff' : '#1e293b'
         }}>
-          S<span style={{ color: CYAN }}>D</span>ES
+          <SdesWordmark />
         </h2>
         <div style={{ color: isDark ? '#64748b' : '#64748b', fontSize: '12px', letterSpacing: '0.3em', marginBottom: '24px', textTransform: 'uppercase' as const, fontWeight: 600 }}>
-          Strict · Discipline · Ego · System
+          Strict · Discipline · <span className="sdes-logo-letter-e">E</span>go · System
         </div>
         <div style={{ color: isDark ? '#334155' : '#94a3b8', fontSize: '12px' }}>© 2025 SDES. All rights reserved.</div>
       </footer>

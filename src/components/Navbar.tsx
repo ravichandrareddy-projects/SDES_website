@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, Menu, X } from 'lucide-react';
+import SdesWordmark from './SdesWordmark';
 import { useTheme } from '../context/ThemeContext';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -183,37 +184,7 @@ export default function Navbar() {
               alignItems: 'center',
             }}
           >
-            <span
-              style={{
-                background: 'linear-gradient(135deg, #a855f7 0%, #6366f1 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              S
-            </span>
-            <span
-              style={{
-                background: 'linear-gradient(135deg, #4f8fff 0%, #06b6d4 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              D
-            </span>
-            <span className="sdes-logo-letter-e">E</span>
-            <span
-              style={{
-                background: 'linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              S
-            </span>
+            <SdesWordmark />
           </span>
         </button>
 
