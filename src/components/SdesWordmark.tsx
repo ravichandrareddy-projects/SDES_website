@@ -1,38 +1,16 @@
+/**
+ * SDOES wordmark matching the live site:
+ * S (violet) · D (blue) · O E (blinking red) · S (cyan).
+ * Colour and size are inherited from the surrounding slot (.nav__wordmark, .footer__wordmark).
+ */
 export default function SdesWordmark() {
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center' }}>
-      <span
-        style={{
-          background: 'linear-gradient(135deg, #a855f7 0%, #6366f1 100%)',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          backgroundClip: 'text',
-        }}
-      >
-        S
-      </span>
-      <span
-        style={{
-          background: 'linear-gradient(135deg, #4f8fff 0%, #06b6d4 100%)',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          backgroundClip: 'text',
-        }}
-      >
-        D
-      </span>
-      <span className="sdes-logo-letter-e">O</span>
-      <span className="sdes-logo-letter-e">E</span>
-      <span
-        style={{
-          background: 'linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%)',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          backgroundClip: 'text',
-        }}
-      >
-        S
-      </span>
+    <span className="sdes-wordmark" role="img" aria-label="SDOES">
+      <span className="sdes-logo-letter-s1" aria-hidden="true">S</span>
+      <span className="sdes-logo-letter-d" aria-hidden="true">D</span>
+      <span className="sdes-logo-letter-e" aria-hidden="true">O</span>
+      <span className="sdes-logo-letter-e" aria-hidden="true">E</span>
+      <span className="sdes-logo-letter-s2" aria-hidden="true">S</span>
     </span>
   );
 }

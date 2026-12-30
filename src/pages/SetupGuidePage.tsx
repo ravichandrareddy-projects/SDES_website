@@ -1,407 +1,482 @@
-import React from 'react';
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useTheme } from '../context/ThemeContext';
-import GlobalBackground from '../components/GlobalBackground';
-import Navbar from '../components/Navbar';
-import { Download } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Copy,
+  Download,
+  Puzzle,
+  ShieldCheck,
+  Smartphone,
+  Wifi,
+  AlertTriangle,
+  Monitor,
+} from 'lucide-react';
+import { BrandImg, WindowsLogo } from '../components/BrandIcon';
 
-interface Step {
-  num: string;
-  title: string;
-  desc: string;
-  detail: string;
-  badge: string;
-  color: string;
-  extraList?: string[];
+function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  };
+
+  return (
+    <button type="button" className="command__btn" onClick={copy} aria-label="Copy command">
+      {copied ? <Check size={14} /> : <Copy size={14} />}
+      {copied ? 'Copied' : 'Copy'}
+    </button>
+  );
 }
 
-const steps: Step[] = [
-  {
-    num: '01',
-    title: 'Download SDOES Packages',
-    badge: 'Acquisition',
-    color: '#00f0ff',
-    desc: 'Pick your OS installer (Windows, Linux, or macOS) and the Browser Extension ZIP.',
-    detail: 'Download SDES_V3_Setup.exe (Windows), SDES_V3_amd64.deb / SDES_V3_x86_64.rpm (Linux), or install-sdes-mac.command (macOS) along with sdes-browser-extension.zip for web blocking.',
-  },
-  {
-    num: '02',
-    title: 'Install SDOES on Windows, Linux, or macOS',
-    badge: 'Installation',
-    color: '#a5b4fc',
-    desc: 'Run the 1-file installer or paste the terminal command for your OS.',
-    detail: 'Follow the instructions for your operating system:',
-    extraList: [
-      'Windows: Double-click SDES_V3_Setup.exe and approve Administrator access for process & host enforcement.',
-      'Linux (Debian/Ubuntu): sudo apt install -y ./SDES_V3_amd64.deb',
-      'Linux (RHEL/Fedora): sudo dnf install -y ./SDES_V3_x86_64.rpm',
-      'macOS (Terminal 1-liner or double-click install-sdes-mac.command): chmod +x install-sdes-mac.command && ./install-sdes-mac.command',
-    ],
-  },
-  {
-    num: '03',
-    title: 'Install & Retain Chrome Extension',
-    badge: 'Web Enforcement',
-    color: '#ff0055',
-    desc: 'Load the extension unpacked into Chrome/Edge and keep it active.',
-    detail: 'Follow these exact steps to load and keep your browser extension active without Chrome removing it:',
-    extraList: [
-      '1. Extract sdes-browser-extension.zip into a permanent folder (e.g., C:\\SDES_Extension or C:\\Program Files\\SDOES\\Extension). Do NOT leave it in temporary Download folders.',
-      '2. Open Google Chrome (or Edge/Brave/Opera) and type chrome://extensions/ in the URL bar.',
-      '3. Toggle Developer Mode ON in the top-right corner.',
-      '4. Click Load Unpacked at the top-left and pick your extracted sdes-browser-extension folder.',
-      '5. Pin the extension to your toolbar. Keep the extracted folder intact so Chrome retains the extension across reboots.',
-    ],
-  },
-  {
-    num: '04',
-    title: 'Mobile Companion Sync (Optional)',
-    badge: 'Optional Hardware Sync',
-    color: '#00FF41',
-    desc: 'Optionally pair your Android app or run standalone on PC.',
-    detail: 'Mobile pairing is entirely optional. SDOES Desktop Enforcer runs 100% independently on your PC. If desired, click "Pair Mobile (Optional)" in the desktop sidebar to sync focus sessions.',
-  },
-  {
-    num: '05',
-    title: 'Activate EGO & Focus Engine',
-    badge: 'Lockdown',
-    color: '#ff0055',
-    desc: 'Press Enforce. The system takes over.',
-    detail: 'Click "Start Enforcement". SDOES immediately activates all configured rules. Blocked apps are killed in under 50ms, restricted sites are redirected to the Cyberpunk warning canvas, and mobile heartbeats monitor total focus.',
-  },
+function Command({ children }: { children: string }) {
+  return (
+    <div className="command">
+      <code>{children}</code>
+      <CopyButton text={children} />
+    </div>
+  );
+}
+
+function Step({ n, title, children }: { n: string; title: string; children: ReactNode }) {
+  return (
+    <div className="step">
+      <span className="step__num">{n}</span>
+      <div className="step__body">
+        <div className="step__title">{title}</div>
+        <div className="step__text">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+const NAV = [
+  { id: 'downloads', label: 'Quick downloads' },
+  { id: 'windows', label: 'Windows' },
+  { id: 'linux', label: 'Linux' },
+  { id: 'macos', label: 'macOS' },
+  { id: 'extension', label: 'Browser extension' },
+  { id: 'android', label: 'Android' },
+  { id: 'first-run', label: 'First run & activation' },
+  { id: 'sync', label: 'Phone + laptop sync' },
+  { id: 'troubleshooting', label: 'Troubleshooting' },
 ];
 
 export default function SetupGuidePage() {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
-
-  const textColor = isDark ? '#94a3b8' : '#475569';
-  const headingColor = isDark ? '#ffffff' : '#1e293b';
-  const accent = isDark ? '#00f0ff' : '#6366f1';
-
   return (
-    <div style={{
-      background: 'transparent',
-      color: isDark ? '#ffffff' : '#1e293b',
-      minHeight: '100svh',
-      fontFamily: "'Inter', system-ui, sans-serif",
-    }}>
-      <Navbar />
-      <GlobalBackground />
-
-      <main style={{ maxWidth: '960px', margin: '0 auto', padding: 'clamp(92px, 12vw, 120px) clamp(16px, 4vw, 40px)' }}>
-
-        {/* Header */}
-        <motion.div
+    <div className="page">
+      <div className="wrap">
+        {/* Hero */}
+        <motion.header
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          style={{ textAlign: 'center', marginBottom: 'clamp(40px, 8vw, 80px)' }}
+          transition={{ duration: 0.6 }}
+          className="page__hero"
         >
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: '8px',
-            marginBottom: '24px', padding: '6px 18px', borderRadius: '100px',
-            background: `${accent}08`, border: `1px solid ${accent}30`, color: accent,
-            fontFamily: "'JetBrains Mono', monospace", fontSize: '11px',
-            fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase' as const,
-          }}>
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: accent, boxShadow: `0 0 8px ${accent}` }} />
-            Integration & Setup Guide
+          <div className="eyebrow">
+            <span className="eyebrow__dot" /> Integration &amp; Setup Guide
           </div>
-
-          <h1 style={{
-            fontFamily: "'Outfit', sans-serif", fontWeight: 900,
-            fontSize: 'clamp(2.5rem, 5vw, 4rem)', letterSpacing: '-0.02em',
-            lineHeight: 1.1, color: headingColor, marginBottom: '20px',
-          }}>
-            Complete SDOES Setup &{' '}
-            <span style={{ color: accent }}>Chrome Rules</span>
+          <h1 className="page__title">
+            Install SDOES <span className="grad-cyan">the right way.</span>
           </h1>
-
-          <p style={{
-            color: textColor, fontSize: '1.1rem', lineHeight: 1.7,
-            maxWidth: '640px', margin: '0 auto',
-          }}>
-            Step-by-step instructions to install the Windows, Linux, or macOS Desktop Agent, load &amp; keep the Chrome Web Enforcer, and sync your Mobile Companion.
+          <p className="page__lead">
+            Version 1 ships manually while store listings are in progress. Follow the steps for
+            your platform — desktop agent, browser extension and early Android access — then
+            start enforcing.
           </p>
-        </motion.div>
+          <div className="page__hero-actions">
+            <a href="/SDES_V3_Setup.exe" download className="btn btn--primary">
+              <WindowsLogo size={16} /> Download for Windows
+            </a>
+            <Link to="/" className="btn btn--ghost">
+              <ArrowLeft size={15} /> Back to home
+            </Link>
+          </div>
+        </motion.header>
 
-        {/* Quick Links Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
-            gap: '16px',
-            marginBottom: '48px',
-          }}
-        >
-          <a
-            href="/SDES_V3_Setup.exe"
-            download
-            style={{
-              padding: '24px', borderRadius: '16px',
-              background: isDark ? 'rgba(0, 240, 255, 0.05)' : 'rgba(99, 102, 241, 0.05)',
-              border: isDark ? '1px solid rgba(0, 240, 255, 0.2)' : '1px solid rgba(99, 102, 241, 0.2)',
-              textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '16px',
-              transition: 'all 0.2s ease',
-            }}
-          >
-            <Download color="#00f0ff" size={28} />
-            <div>
-              <div style={{ fontWeight: 800, color: headingColor, fontSize: '16px', fontFamily: "'Outfit', sans-serif" }}>
-                Download Desktop Agent (.exe)
-              </div>
-              <div style={{ fontSize: '13px', color: textColor, marginTop: '2px' }}>
-                Windows 10 / 11 Installer
-              </div>
-            </div>
-          </a>
-
-          <a
-            href="/SDES_V3_amd64.deb"
-            download
-            style={{
-              padding: '24px', borderRadius: '16px',
-              background: isDark ? 'rgba(34, 197, 94, 0.06)' : 'rgba(34, 197, 94, 0.06)',
-              border: '1px solid rgba(34, 197, 94, 0.25)',
-              textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '16px',
-              transition: 'all 0.2s ease',
-            }}
-          >
-            <Download color="#22c55e" size={28} />
-            <div>
-              <div style={{ fontWeight: 800, color: headingColor, fontSize: '16px', fontFamily: "'Outfit', sans-serif" }}>
-                Download Linux (.deb)
-              </div>
-              <div style={{ fontSize: '13px', color: textColor, marginTop: '2px' }}>
-                Debian / Ubuntu (or .rpm from Home)
-              </div>
-            </div>
-          </a>
-
-          <a
-            href="/install-sdes-mac.command"
-            download
-            style={{
-              padding: '24px', borderRadius: '16px',
-              background: isDark ? 'rgba(167, 139, 250, 0.06)' : 'rgba(139, 92, 246, 0.06)',
-              border: '1px solid rgba(167, 139, 250, 0.25)',
-              textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '16px',
-              transition: 'all 0.2s ease',
-            }}
-          >
-            <Download color="#a78bfa" size={28} />
-            <div>
-              <div style={{ fontWeight: 800, color: headingColor, fontSize: '16px', fontFamily: "'Outfit', sans-serif" }}>
-                Download Mac (.command)
-              </div>
-              <div style={{ fontSize: '13px', color: textColor, marginTop: '2px' }}>
-                macOS 1-File Installer
-              </div>
-            </div>
-          </a>
-
-          <a
-            href="/sdes-browser-extension.zip"
-            download
-            style={{
-              padding: '24px', borderRadius: '16px',
-              background: isDark ? 'rgba(255, 0, 85, 0.05)' : 'rgba(236, 72, 153, 0.05)',
-              border: isDark ? '1px solid rgba(255, 0, 85, 0.2)' : '1px solid rgba(236, 72, 153, 0.2)',
-              textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '16px',
-              transition: 'all 0.2s ease',
-            }}
-          >
-            <Download color="#ff0055" size={28} />
-            <div>
-              <div style={{ fontWeight: 800, color: headingColor, fontSize: '16px', fontFamily: "'Outfit', sans-serif" }}>
-                Download Extension (.zip)
-              </div>
-              <div style={{ fontSize: '13px', color: textColor, marginTop: '2px' }}>
-                Chromium Unpacked Package
-              </div>
-            </div>
-          </a>
-        </motion.div>
-
-        {/* Steps Timeline */}
-        <div style={{ position: 'relative' }}>
-
-          {/* Vertical line (desktop/tablet) */}
-          <div
-            className="hidden sm:block"
-            style={{
-              position: 'absolute', left: '28px', top: '24px',
-              bottom: '24px', width: '2px',
-              background: isDark
-                ? 'linear-gradient(to bottom, rgba(0,240,255,0.3), rgba(0,240,255,0.05))'
-                : 'linear-gradient(to bottom, rgba(99,102,241,0.3), rgba(99,102,241,0.05))',
-            }}
-          />
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            {steps.map((step, idx) => (
-              <motion.div
-                key={step.num}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="flex flex-col sm:flex-row gap-3 sm:gap-8 items-start"
-              >
-                {/* Step circle */}
-                <div style={{
-                  flexShrink: 0,
-                  width: '46px', height: '46px',
-                  borderRadius: '50%',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  background: isDark ? 'rgba(10,10,18,0.9)' : 'rgba(255,255,255,0.9)',
-                  border: `2px solid ${step.color}`,
-                  boxShadow: `0 0 20px ${step.color}25`,
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontWeight: 900, fontSize: '13px',
-                  color: step.color,
-                  zIndex: 1,
-                }}>
-                  {step.num}
-                </div>
-
-                {/* Content card */}
-                <div style={{
-                  flex: 1,
-                  width: '100%',
-                  minWidth: 0,
-                  padding: 'clamp(18px, 4vw, 28px) clamp(18px, 4vw, 32px)',
-                  borderRadius: '20px',
-                  background: isDark ? 'rgba(10,10,18,0.7)' : 'rgba(255,255,255,0.85)',
-                  backdropFilter: 'blur(20px)',
-                  WebkitBackdropFilter: 'blur(20px)',
-                  border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)',
-                  boxShadow: isDark ? '0 8px 32px rgba(0,0,0,0.3)' : '0 8px 32px rgba(0,0,0,0.07)',
-                }}>
-                  {/* Badge */}
-                  <div style={{ marginBottom: '12px' }}>
-                    <span style={{
-                      display: 'inline-block',
-                      padding: '3px 12px', borderRadius: '6px',
-                      fontSize: '11px', fontFamily: "'JetBrains Mono', monospace",
-                      fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' as const,
-                      background: `${step.color}10`,
-                      border: `1px solid ${step.color}25`,
-                      color: step.color,
-                    }}>
-                      {step.badge}
-                    </span>
-                  </div>
-
-                  <h2 style={{
-                    fontFamily: "'Outfit', sans-serif", fontWeight: 800,
-                    fontSize: '22px', letterSpacing: '-0.01em',
-                    color: isDark ? '#ffffff' : '#1e293b',
-                    marginBottom: '8px',
-                  }}>
-                    {step.title}
-                  </h2>
-
-                  <p style={{
-                    color: step.color, fontWeight: 600,
-                    fontSize: '14px', marginBottom: '12px',
-                    fontFamily: "'Inter', sans-serif",
-                  }}>
-                    {step.desc}
-                  </p>
-
-                  <p style={{
-                    color: textColor, lineHeight: '1.75',
-                    fontSize: '15px', fontFamily: "'Inter', sans-serif",
-                    marginBottom: step.extraList ? '16px' : '0',
-                  }}>
-                    {step.detail}
-                  </p>
-
-                  {step.extraList && (
-                    <div style={{
-                      display: 'flex', flexDirection: 'column', gap: '10px',
-                      padding: '16px 20px', borderRadius: '12px',
-                      background: isDark ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.03)',
-                      border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.06)',
-                    }}>
-                      {step.extraList.map((item, i) => (
-                        <div key={i} style={{
-                          fontSize: '13px', fontFamily: "'JetBrains Mono', monospace",
-                          color: isDark ? '#e2e8f0' : '#1e293b', lineHeight: '1.6',
-                          overflowWrap: 'anywhere', wordBreak: 'break-word',
-                        }}>
-                          {item}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </motion.div>
+        {/* Quick downloads */}
+        <section id="downloads" className="setup-block">
+          <div className="setup-block__head">
+            <span className="setup-block__num">00</span>
+            <h2>Quick downloads</h2>
+          </div>
+          <div className="dl-quick">
+            {[
+              { name: 'Windows installer', meta: 'v0.2.0 · .exe · 25.3 MB', href: '/SDES_V3_Setup.exe', icon: <WindowsLogo size={20} /> },
+              { name: 'macOS installer script', meta: 'Apple Silicon & Intel · .command', href: '/install-sdes-mac.command', icon: <BrandImg name="apple" size={20} /> },
+              { name: 'Linux (.deb)', meta: 'Debian / Ubuntu · 34.0 MB', href: '/SDES_V3_amd64.deb', icon: <BrandImg name="linux" size={20} /> },
+              { name: 'Linux (.rpm)', meta: 'Fedora / openSUSE · 34.0 MB', href: '/SDES_V3_x86_64.rpm', icon: <BrandImg name="linux" size={20} /> },
+              { name: 'Android app — early access', meta: 'Manual APK · v1.8.0 · Google Play soon', href: '/sdoes-android.apk', icon: <Smartphone size={20} /> },
+              { name: 'Browser extension', meta: 'v1.5.0 · .zip · 382 KB', href: '/sdes-browser-extension.zip', icon: <Puzzle size={20} /> },
+            ].map((d) => (
+              <a key={d.name} href={d.href} download className="dl-quick__item">
+                <span className="dl-quick__icon">{d.icon}</span>
+                <span>
+                  <strong>{d.name}</strong>
+                  <em>{d.meta}</em>
+                </span>
+                <Download size={16} className="dl-quick__dl" />
+              </a>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          style={{ textAlign: 'center', marginTop: '80px' }}
-        >
-          <p style={{
-            color: textColor, fontSize: '16px', marginBottom: '28px',
-            fontFamily: "'Inter', sans-serif",
-          }}>
-            Ready to enforce your goals with SDOES?
-          </p>
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a
-              href="/SDES_V3_Setup.exe"
-              download
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: '10px',
-                padding: '16px 32px', borderRadius: '14px',
-                background: isDark
-                  ? 'linear-gradient(135deg, rgba(0,240,255,0.2), rgba(0,240,255,0.06))'
-                  : 'linear-gradient(135deg, rgba(99,102,241,0.2), rgba(99,102,241,0.07))',
-                border: isDark ? '1px solid rgba(0,240,255,0.4)' : '1px solid rgba(99,102,241,0.4)',
-                color: isDark ? '#ffffff' : '#1e1b4b',
-                fontFamily: "'Inter', sans-serif",
-                fontWeight: 700, fontSize: '15px',
-                textDecoration: 'none',
-                transition: 'all 0.3s',
-              }}
-            >
-              ⬇ Download Desktop App
-            </a>
-            <a
-              href="/sdes-browser-extension.zip"
-              download
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: '10px',
-                padding: '16px 32px', borderRadius: '14px',
-                background: isDark
-                  ? 'linear-gradient(135deg, rgba(255,0,85,0.2), rgba(255,0,85,0.06))'
-                  : 'linear-gradient(135deg, rgba(236,72,153,0.2), rgba(236,72,153,0.07))',
-                border: isDark ? '1px solid rgba(255,0,85,0.4)' : '1px solid rgba(236,72,153,0.4)',
-                color: isDark ? '#ffffff' : '#831843',
-                fontFamily: "'Inter', sans-serif",
-                fontWeight: 700, fontSize: '15px',
-                textDecoration: 'none',
-                transition: 'all 0.3s',
-              }}
-            >
-              ⬇ Download Web Extension ZIP
-            </a>
+        <div className="setup-layout">
+          {/* Sidebar nav */}
+          <aside className="setup-nav" aria-label="Guide sections">
+            <div className="setup-nav__title">On this page</div>
+            {NAV.map((n) => (
+              <a key={n.id} href={`#${n.id}`} className="setup-nav__link">
+                {n.label}
+              </a>
+            ))}
+          </aside>
+
+          <div className="setup-main">
+            {/* Windows */}
+            <section id="windows" className="setup-block">
+              <div className="setup-block__head">
+                <span className="setup-block__num">
+                  <Monitor size={18} />
+                </span>
+                <h2>Windows 10 / 11</h2>
+              </div>
+              <Step n="1" title="Download the installer">
+                Grab <strong>SDES_V3_Setup.exe</strong> (25.3 MB) using the button above.
+              </Step>
+              <Step n="2" title="Run as administrator">
+                Double-click the installer. If Windows SmartScreen appears, choose{' '}
+                <strong>More info → Run anyway</strong>. Approve the Administrator prompt —
+                elevated access is required for process and host enforcement.
+              </Step>
+              <Step n="3" title="Finish onboarding and keep it running">
+                Launch SDOES from the Start menu, complete the short onboarding, and leave it
+                running in the system tray. Updates are delivered automatically through the
+                in-app updater.
+              </Step>
+              <div className="callout callout--info">
+                <ShieldCheck size={16} />
+                <span>
+                  SDOES is local-first: your schedule, timers and reports never leave your
+                  device. Signing in is optional.
+                </span>
+              </div>
+            </section>
+
+            {/* Linux */}
+            <section id="linux" className="setup-block">
+              <div className="setup-block__head">
+                <span className="setup-block__num">
+                  <BrandImg name="linux" size={18} />
+                </span>
+                <h2>Linux</h2>
+              </div>
+              <p className="setup-p">
+                Download the package for your distribution, then install it from a terminal.
+              </p>
+              <div className="setup-subhead">Debian · Ubuntu · Mint · Pop!_OS</div>
+              <Step n="1" title="Download SDES_V3_amd64.deb">
+                Use the quick download above or the Linux card on the home page.
+              </Step>
+              <Step n="2" title="Install the package">
+                <Command>sudo apt install -y ./SDES_V3_amd64.deb</Command>
+              </Step>
+              <div className="setup-subhead">Fedora · RHEL · openSUSE</div>
+              <Step n="1" title="Download SDES_V3_x86_64.rpm">
+                Use the quick download above.
+              </Step>
+              <Step n="2" title="Install the package">
+                <Command>sudo dnf install -y ./SDES_V3_x86_64.rpm</Command>
+                <p className="step__or">or on openSUSE:</p>
+                <Command>sudo zypper install -y ./SDES_V3_x86_64.rpm</Command>
+              </Step>
+              <Step n="3" title="Launch SDOES">
+                Open <strong>SDOES</strong> from your application menu and leave the agent
+                running in the background.
+              </Step>
+            </section>
+
+            {/* macOS */}
+            <section id="macos" className="setup-block">
+              <div className="setup-block__head">
+                <span className="setup-block__num">
+                  <BrandImg name="apple" size={18} />
+                </span>
+                <h2>macOS</h2>
+              </div>
+              <Step n="1" title="Download install-sdes-mac.command">
+                The installer script checks for the prebuilt DMG, mounts it and copies{' '}
+                <strong>SDOES.app</strong> into <strong>/Applications</strong>. If no DMG is
+                published yet, it falls back to a local build (requires Xcode Command Line
+                Tools).
+              </Step>
+              <Step n="2" title="Run the installer from Terminal">
+                <Command>chmod +x install-sdes-mac.command &amp;&amp; ./install-sdes-mac.command</Command>
+              </Step>
+              <Step n="3" title="Allow it past Gatekeeper if prompted">
+                Open <strong>System Settings → Privacy &amp; Security</strong> and choose{' '}
+                <strong>Open Anyway</strong> for the script or SDOES.app.
+              </Step>
+              <div className="callout callout--warn">
+                <AlertTriangle size={16} />
+                <span>
+                  The macOS DMG is not published on the site yet — the script will tell you if
+                  a local build is required. Windows and Linux are fully packaged today.
+                </span>
+              </div>
+            </section>
+
+            {/* Browser extension */}
+            <section id="extension" className="setup-block">
+              <div className="setup-block__head">
+                <span className="setup-block__num">
+                  <Puzzle size={18} />
+                </span>
+                <h2>Browser extension — manual install (v1)</h2>
+              </div>
+              <p className="setup-p">
+                The Chrome Web Store and Firefox Add-ons listings are not live yet. For version
+                1, load the extension unpacked. This takes about a minute.
+              </p>
+              <Step n="1" title="Download and extract the ZIP">
+                Download <strong>sdes-browser-extension.zip</strong> and extract it into a{' '}
+                <strong>permanent folder</strong> such as{' '}
+                <code>C:\SDOES\Extension</code> or <code>~/SDOES/extension</code>. Do not
+                delete this folder afterwards — the browser loads the extension from it.
+              </Step>
+              <Step n="2" title="Open your browser's extensions page">
+                Chrome, Edge, Brave or Opera: go to <code>chrome://extensions/</code> (or{' '}
+                <code>edge://extensions/</code>, <code>brave://extensions/</code>).
+              </Step>
+              <Step n="3" title="Enable Developer Mode">
+                Toggle <strong>Developer mode</strong> ON — usually in the top-right corner.
+              </Step>
+              <Step n="4" title="Load the unpacked folder">
+                Click <strong>Load unpacked</strong> and select the extracted{' '}
+                <code>sdes-browser-extension</code> folder (the one containing{' '}
+                <code>manifest.json</code>).
+              </Step>
+              <Step n="5" title="Pin it to the toolbar">
+                Pin the extension so it stays active. Keep the extracted folder intact so the
+                browser retains it across restarts.
+              </Step>
+              <div className="setup-subhead">Firefox</div>
+              <p className="setup-p">
+                Open <code>about:debugging#/runtime/this-firefox</code> →{' '}
+                <strong>Load Temporary Add-on…</strong> → choose{' '}
+                <code>manifest.firefox.json</code> inside the extracted folder. Temporary
+                add-ons are removed when Firefox closes; the signed Firefox listing is planned
+                for a later release.
+              </p>
+              <div className="callout callout--info">
+                <ShieldCheck size={16} />
+                <span>
+                  Never leave the extension inside a temporary Downloads folder that gets
+                  cleaned automatically — Chrome will drop it. Move it somewhere permanent
+                  first.
+                </span>
+              </div>
+            </section>
+
+            {/* Android */}
+            <section id="android" className="setup-block">
+              <div className="setup-block__head">
+                <span className="setup-block__num">
+                  <Smartphone size={18} />
+                </span>
+                <h2>Android — early access APK (Google Play coming soon)</h2>
+              </div>
+              <p className="setup-p">
+                SDOES for Android is on its way to Google Play — the listing isn’t live yet. Until
+                then, this guide keeps the v1 manual APK install available for early access.
+              </p>
+              <Step n="1" title="Download the APK">
+                Download <strong>sdoes-android.apk</strong> (v1.8.0, 69.5 MB) from the quick
+                downloads above. When the Google Play listing goes live, this section will switch
+                to the Play Store install.
+              </Step>
+              <Step n="2" title="Allow installing unknown apps">
+                When you open the downloaded file, Android may block it. Tap{' '}
+                <strong>Settings</strong> → allow <strong>Install unknown apps</strong> for the
+                browser or file manager you are using, then go back and install.
+              </Step>
+              <Step n="3" title="Open SDOES and choose your mode">
+                First launch asks <strong>Why use SDOES?</strong> Pick{' '}
+                <strong>Social media control</strong> (pause distracting apps for 15 / 30 / 60 /
+                120 minutes) or <strong>Goals &amp; discipline</strong> (schedules, focus
+                sessions, score, streak and goals).
+              </Step>
+              <Step n="4" title="Grant the required permissions">
+                <ul className="step__list">
+                  <li>
+                    <strong>Usage access</strong> — Settings → Apps → Special app access →
+                    Usage access → SDOES → Allow.
+                  </li>
+                  <li>
+                    <strong>Display over other apps</strong> — Settings → Apps → Special app
+                    access → Display over other apps → SDOES → Allow.
+                  </li>
+                  <li>
+                    <strong>Notifications</strong> and <strong>Alarms &amp; reminders</strong>{' '}
+                    — allow both so scheduled sessions start on time.
+                  </li>
+                </ul>
+              </Step>
+              <Step n="5" title="Pick a guardian (optional)">
+                Go to <strong>More → Ego</strong>, choose a guardian and save. Turn on{' '}
+                <strong>Animate on block</strong> for the 3D attack animation. Guardians run
+                locally with WebGL and fall back to 2D when 3D isn&apos;t available.
+              </Step>
+              <div className="callout callout--warn">
+                <AlertTriangle size={16} />
+                <span>
+                  Android may defer reminders during deep sleep, and force-stopping SDOES in
+                  system settings prevents background work until you reopen it. Keep the app
+                  running and leave battery optimization off for SDOES.
+                </span>
+              </div>
+            </section>
+
+            {/* First run */}
+            <section id="first-run" className="setup-block">
+              <div className="setup-block__head">
+                <span className="setup-block__num">
+                  <Download size={18} />
+                </span>
+                <h2>First run &amp; activation</h2>
+              </div>
+              <Step n="1" title="Build your schedule">
+                On Android: tap a day, then <strong>Add session</strong> to schedule it. On
+                desktop: create focus sessions in the Schedule view. Save a session at least 5
+                minutes ahead to receive its reminder.
+              </Step>
+              <Step n="2" title="Choose what gets blocked">
+                <strong>App Shield</strong> supplies the default blocked-app selection. A
+                session-specific selection overrides it. On Android, a closed padlock marks an
+                explicit always-on rule, independent of timers.
+              </Step>
+              <Step n="3" title="Start enforcing">
+                Press <strong>Start</strong> / <strong>Start Enforcement</strong>. Blocked apps
+                are intercepted by the shield and restricted sites are closed by the browser
+                enforcer. The timer keeps running even if you leave the app.
+              </Step>
+              <Step n="4" title="Read your results">
+                <strong>View reports</strong> shows session status, focused time and a 0–100
+                score. Fire marks 94–100% completion, green 50–93%, yellow less than half. A
+                closed day at 94%+ earns 3 Ego Coins; 50–93% earns 2.
+              </Step>
+            </section>
+
+            {/* Sync */}
+            <section id="sync" className="setup-block">
+              <div className="setup-block__head">
+                <span className="setup-block__num">
+                  <Wifi size={18} />
+                </span>
+                <h2>Pairing phone + laptop (local sync)</h2>
+              </div>
+              <Step n="1" title="Use the same trusted Wi-Fi network">
+                Phone and laptop must be on the same private network. No cloud account is
+                required for pairing.
+              </Step>
+              <Step n="2" title="Show the QR code on desktop">
+                Open <strong>Mobile Companion</strong> in SDOES Desktop and show the pairing QR
+                code. On the phone choose <strong>Phone + laptop</strong> and scan it. Manual
+                IP, port and token entry is also available.
+              </Step>
+              <Step n="3" title="Sync your plan">
+                The phone fetches the desktop day plan and live session while sharing blocking
+                status. Use <strong>Send today&apos;s plan to laptop</strong> to review and
+                append upcoming phone sessions ending today. Reopen pairing from{' '}
+                <strong>More → Laptop connection</strong> at any time.
+              </Step>
+              <div className="callout callout--info">
+                <ShieldCheck size={16} />
+                <span>
+                  The LAN transport uses HTTP on port 4721. Use it only on a private, trusted
+                  network, and keep your pairing token private.
+                </span>
+              </div>
+            </section>
+
+            {/* Troubleshooting */}
+            <section id="troubleshooting" className="setup-block">
+              <div className="setup-block__head">
+                <span className="setup-block__num">
+                  <AlertTriangle size={18} />
+                </span>
+                <h2>Troubleshooting</h2>
+              </div>
+              <div className="trouble-grid">
+                <div className="trouble">
+                  <strong>My browser extension disappeared after restarting</strong>
+                  <span>
+                    The extracted folder was moved or deleted. Extract the ZIP to a permanent
+                    location and load it unpacked again.
+                  </span>
+                </div>
+                <div className="trouble">
+                  <strong>Android blocking isn&apos;t triggering</strong>
+                  <span>
+                    Confirm Usage access and Display over other apps are granted, notifications
+                    are allowed, and SDOES hasn&apos;t been force-stopped.
+                  </span>
+                </div>
+                <div className="trouble">
+                  <strong>A scheduled session started late</strong>
+                  <span>
+                    Android can defer alarms during deep sleep. Allow Alarms &amp; reminders
+                    and disable battery optimization for SDOES.
+                  </span>
+                </div>
+                <div className="trouble">
+                  <strong>Windows or macOS warns about the installer</strong>
+                  <span>
+                    Windows: More info → Run anyway. macOS: System Settings → Privacy &amp;
+                    Security → Open Anyway.
+                  </span>
+                </div>
+              </div>
+              <div className="callout callout--info">
+                <ShieldCheck size={16} />
+                <span>
+                  Still stuck? Email{' '}
+                  <a href="mailto:sdoes141225@gmail.com" className="inline-link">
+                    sdoes141225@gmail.com
+                  </a>{' '}
+                  with your OS and the step that failed.
+                </span>
+              </div>
+            </section>
+
+            <div className="setup-end">
+              <p>Ready to enforce your goals with SDOES?</p>
+              <div className="setup-end__actions">
+                <a href="/#download" className="btn btn--primary">
+                  <Download size={16} /> Download SDOES
+                </a>
+                <Link to="/" className="btn btn--ghost">
+                  Back to home <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
           </div>
-        </motion.div>
-      </main>
+        </div>
+      </div>
     </div>
   );
 }
