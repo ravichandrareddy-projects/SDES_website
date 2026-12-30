@@ -11,6 +11,7 @@ import ScytheCursor from './components/ScytheCursor';
 import ScrollProgress from './components/ScrollProgress';
 import Home from './home/Home';
 import SetupGuidePage from './pages/SetupGuidePage';
+import PossibilitiesPage from './pages/PossibilitiesPage';
 import LoginPage from './pages/LoginPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
@@ -46,6 +47,7 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/setup" element={<SetupGuidePage />} />
+                <Route path="/possibilities" element={<PossibilitiesPage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/privacy" element={<PrivacyPolicyPage />} />
                 <Route path="/terms" element={<TermsPage />} />
