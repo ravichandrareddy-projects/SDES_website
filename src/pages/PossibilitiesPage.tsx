@@ -140,7 +140,7 @@ export default function PossibilitiesPage() {
             }}
           >
             <Sparkles size={16} />
-            Download SDOES V3
+            Download SDOES
           </button>
         </div>
       </motion.div>

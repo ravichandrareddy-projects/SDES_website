@@ -162,7 +162,7 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
     },
     macos: {
       title: 'Download for macOS',
-      subtitle: 'Apple Silicon & Intel · Installs SDOES V3.app',
+      subtitle: 'Apple Silicon & Intel · Installs SDOES.app',
       accent: '#a78bfa',
       Icon: Apple,
       options: [
@@ -172,7 +172,7 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
           fileLabel: 'Download install-sdes-mac.command',
           downloadUrl: '/install-sdes-mac.command',
           command: `curl -fsSL "${origin}/install-sdes-mac.command" -o install-sdes-mac.command && chmod +x install-sdes-mac.command && ./install-sdes-mac.command`,
-          note: 'Installs SDOES V3.app into /Applications cleanly via Terminal.',
+          note: 'Installs SDOES.app into /Applications cleanly via Terminal.',
         },
       ],
     },

@@ -59,7 +59,7 @@ const steps: Step[] = [
     badge: 'Optional Hardware Sync',
     color: '#00FF41',
     desc: 'Optionally pair your Android app or run standalone on PC.',
-    detail: 'Mobile pairing is entirely optional. SDOES V3 Desktop Enforcer runs 100% independently on your PC. If desired, click "Pair Mobile (Optional)" in the desktop sidebar to sync focus sessions.',
+    detail: 'Mobile pairing is entirely optional. SDOES Desktop Enforcer runs 100% independently on your PC. If desired, click "Pair Mobile (Optional)" in the desktop sidebar to sync focus sessions.',
   },
   {
     num: '05',
@@ -358,7 +358,7 @@ export default function SetupGuidePage() {
             color: textColor, fontSize: '16px', marginBottom: '28px',
             fontFamily: "'Inter', sans-serif",
           }}>
-            Ready to enforce your goals with SDOES V3?
+            Ready to enforce your goals with SDOES?
           </p>
           <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <a

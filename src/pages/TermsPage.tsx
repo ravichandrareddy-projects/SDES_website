@@ -12,7 +12,7 @@ export default function TermsPage() {
   const isDark = theme === 'dark';
 
   useEffect(() => {
-    document.title = 'Terms & Conditions — SDOES V3';
+    document.title = 'Terms & Conditions — SDOES';
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
@@ -57,20 +57,20 @@ export default function TermsPage() {
             </span>
           </div>
           <h1 style={{ fontFamily: "'Outfit', sans-serif", fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 900, margin: '0 0 8px', color: isDark ? '#fff' : '#0f172a' }}>
-            <SdesWordmark /> V3 Terms &amp; Conditions
+            <SdesWordmark /> Terms &amp; Conditions
           </h1>
           <p style={{ margin: '0 0 18px', fontSize: '13px', color: isDark ? '#94a3b8' : '#64748b' }}>
             Effective date: {UPDATED_DATE} · Strict · Discipline · Obsessed · Ego · System
           </p>
 
           <p>
-            By creating an account, downloading, installing, or using <strong>SDOES V3</strong> (the website, desktop applications,
+            By creating an account, downloading, installing, or using <strong>SDOES</strong> (the website, desktop applications,
             browser extension, or mobile companion app), you agree to these Terms &amp; Conditions.
           </p>
 
           <h2 style={headingStyle}>1. License &amp; Early Access</h2>
           <p>
-            We grant you a personal, non-exclusive, non-transferable, revocable license to use SDOES V3 for personal productivity and
+            We grant you a personal, non-exclusive, non-transferable, revocable license to use SDOES for personal productivity and
             focus management. Version 1 / Early Access is provided free of charge for authorized users and testers; future optional paid
             plans may be introduced separately with clear notice.
           </p>
@@ -83,7 +83,7 @@ export default function TermsPage() {
 
           <h2 style={headingStyle}>3. Focus Enforcement &amp; User Responsibility</h2>
           <p>
-            SDOES V3 enforces schedules and blocking rules that <strong>you configure</strong>. When <em>Close app</em> mode is selected,
+            SDOES enforces schedules and blocking rules that <strong>you configure</strong>. When <em>Close app</em> mode is selected,
             the app may terminate blocked applications during active focus blocks, which can result in unsaved work being lost inside those apps.
             Use <em>Block app</em> (overlay mode) if you prefer apps not to be closed, and always save important work before starting strict sessions.
           </p>
@@ -91,20 +91,20 @@ export default function TermsPage() {
           <h2 style={headingStyle}>4. Acceptable Use</h2>
           <p>You agree not to:</p>
           <ul style={{ paddingLeft: '20px', marginTop: '6px' }}>
-            <li>Install or run SDOES V3 on devices you do not own or lack explicit permission to manage.</li>
+            <li>Install or run SDOES on devices you do not own or lack explicit permission to manage.</li>
             <li>Use the software to violate applicable laws, harass others, or distribute malware.</li>
             <li>Reverse-engineer, redistribute, or republish official installers without written permission.</li>
           </ul>
 
           <h2 style={headingStyle}>5. Updates &amp; Modifications</h2>
           <p>
-            SDOES V3 includes an auto-updater that checks for newer releases from <code>https://sdes-website.vercel.app/version.json</code>.
+            SDOES includes an auto-updater that checks for newer releases from <code>https://sdes-website.vercel.app/version.json</code>.
             We may update features, security checks, or these Terms at any time. Continued use after updates constitutes acceptance of the revised Terms.
           </p>
 
           <h2 style={headingStyle}>6. Disclaimer &amp; Limitation of Liability</h2>
           <p>
-            SDOES V3 is provided <strong>&ldquo;as is&rdquo;</strong> and <strong>&ldquo;as available&rdquo;</strong> without warranties of any kind.
+            SDOES is provided <strong>&ldquo;as is&rdquo;</strong> and <strong>&ldquo;as available&rdquo;</strong> without warranties of any kind.
             To the maximum extent permitted by law, SDOES and its creator shall not be liable for any indirect, incidental, or consequential
             damages, including lost work from user-configured app closing rules, temporary downtime, or third-party service outages.
           </p>

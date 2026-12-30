@@ -1,7 +1,7 @@
 {
   "version": "0.2.0",
   "date": "2026-12-29",
-  "notes": "SDOES V3 (Strict Discipline Obsessed EGO System) release with integrated sidebar, Schedule Builder Wizard, EGO Guardian, Supabase browser login, and in-app auto-updater.",
+  "notes": "SDOES (Strict Discipline Obsessed EGO System) release with integrated sidebar, Schedule Builder Wizard, EGO Guardian, Supabase browser login, and in-app auto-updater.",
   "windows": {
     "url": "https://sdes-website.vercel.app/SDES_V3_Setup.exe"
   },

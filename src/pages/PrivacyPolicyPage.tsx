@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
   const isDark = theme === 'dark';
 
   useEffect(() => {
-    document.title = 'Privacy Policy — SDOES V3';
+    document.title = 'Privacy Policy — SDOES';
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
@@ -57,16 +57,16 @@ export default function PrivacyPolicyPage() {
             </span>
           </div>
           <h1 style={{ fontFamily: "'Outfit', sans-serif", fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 900, margin: '0 0 8px', color: isDark ? '#fff' : '#0f172a' }}>
-            <SdesWordmark /> V3 Privacy Policy
+            <SdesWordmark /> Privacy Policy
           </h1>
           <p style={{ margin: '0 0 18px', fontSize: '13px', color: isDark ? '#94a3b8' : '#64748b' }}>
             Effective date: {UPDATED_DATE} · Strict · Discipline · Obsessed · Ego · System
           </p>
 
           <p>
-            SDOES V3 (&ldquo;SDOES&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;) is built as a local-first focus and discipline enforcement application.
+            SDOES (&ldquo;SDOES&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;) is built as a local-first focus and discipline enforcement application.
             This Privacy Policy explains what information is collected when you visit <strong>sdes-website.vercel.app</strong>, sign in with an account,
-            or use the SDOES V3 desktop, browser extension, or mobile companion apps.
+            or use the SDOES desktop, browser extension, or mobile companion apps.
           </p>
 
           <h2 style={headingStyle}>1. Account &amp; Authentication Data</h2>
@@ -93,7 +93,7 @@ export default function PrivacyPolicyPage() {
 
           <h2 style={headingStyle}>3. Local Focus Monitoring (What We Do NOT Collect)</h2>
           <p>
-            To enforce focus rules you configure, SDOES V3 inspects running process names and the active foreground window title locally
+            To enforce focus rules you configure, SDOES inspects running process names and the active foreground window title locally
             on your computer. Depending on your <strong>Settings &gt; Focus Engine</strong> preference, blocked apps are either closed
             (<em>Close app</em>) or covered with an overlay (<em>Block app</em>).
           </p>
@@ -112,7 +112,7 @@ export default function PrivacyPolicyPage() {
 
           <h2 style={headingStyle}>5. Data Retention, Control &amp; Deletion</h2>
           <p>
-            You can pause rules, clear local data, sign out, or uninstall SDOES V3 anytime through your operating system settings.
+            You can pause rules, clear local data, sign out, or uninstall SDOES anytime through your operating system settings.
             To request deletion of your Supabase account and associated email/profile record, email{' '}
             <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: '#22c55e', fontWeight: 700 }}>{CONTACT_EMAIL}</a>{' '}
             from your registered email address and we will delete it promptly.
@@ -120,12 +120,12 @@ export default function PrivacyPolicyPage() {
 
           <h2 style={headingStyle}>6. Children&apos;s Privacy</h2>
           <p>
-            SDOES V3 is not directed to children under 13, and we do not knowingly collect personal information from children under 13.
+            SDOES is not directed to children under 13, and we do not knowingly collect personal information from children under 13.
           </p>
 
           <h2 style={headingStyle}>7. Changes &amp; Contact</h2>
           <p>
-            We may update this Privacy Policy as SDOES V3 evolves. Material updates will be reflected on this page with an updated effective date.
+            We may update this Privacy Policy as SDOES evolves. Material updates will be reflected on this page with an updated effective date.
             For any privacy questions, contact:{' '}
             <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: '#22c55e', fontWeight: 700 }}>{CONTACT_EMAIL}</a>.
           </p>

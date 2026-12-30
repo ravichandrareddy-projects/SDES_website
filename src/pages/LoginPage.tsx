@@ -276,7 +276,7 @@ export default function LoginPage() {
               color: isDark ? '#fff' : '#0f172a',
             }}
           >
-            <SdesWordmark /> V3
+            <SdesWordmark />
           </h1>
           <p
             style={{
@@ -286,7 +286,7 @@ export default function LoginPage() {
             }}
           >
             {hasDesktopRequest
-              ? 'Sign in to connect your SDOES V3 desktop app'
+              ? 'Sign in to connect your SDOES desktop app'
               : 'Free Early Access (v1) — Sign in with Google or Email'}
           </p>
         </div>
@@ -319,7 +319,7 @@ export default function LoginPage() {
           <div style={{ textAlign: 'center', padding: '18px 8px' }}>
             <CheckCircle2 size={40} color="#22c55e" style={{ margin: '0 auto 10px' }} />
             <div style={{ fontSize: '16px', fontWeight: 800, color: isDark ? '#fff' : '#0f172a' }}>
-              Connecting to SDOES V3…
+              Connecting to SDOES…
             </div>
             <p style={{ fontSize: '13px', color: isDark ? '#94a3b8' : '#475569', marginTop: '6px' }}>
               Returning your login session to the desktop app. You can close this tab after it opens.

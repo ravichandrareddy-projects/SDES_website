@@ -79,7 +79,7 @@ export default function Hero() {
             color: isDark ? '#ffffff' : '#1e293b'
           }}
         >
-          <SdesWordmark /> V3: The Relentless <br />
+          <SdesWordmark />: The Relentless <br />
           <span style={{ color: isDark ? CYAN : '#4f46e5' }}>Focus Engine</span>
           {' '}&amp; Digital Bodyguard
         </motion.h1>
