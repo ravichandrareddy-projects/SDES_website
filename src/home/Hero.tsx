@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowDown, Download } from 'lucide-react';
 import { BrandImg, WindowsLogo } from '../components/BrandIcon';
+import { requestGatedDownload } from '../components/DownloadGateModal';
 import EgoArena from '../components/EgoArena';
 
 const PLATFORMS = [
@@ -94,7 +95,12 @@ export default function Hero() {
               transition={{ duration: 0.75, delay: 0.42 }}
               className="hero__ctas"
             >
-              <a href="/SDES_V3_Setup.exe" download className="btn btn--primary btn--lg">
+              <a
+                href="/SDES_V3_Setup.exe"
+                download
+                onClick={(e) => requestGatedDownload(e, '/SDES_V3_Setup.exe', 'Windows Installer (.exe)')}
+                className="btn btn--primary btn--lg"
+              >
                 <WindowsLogo size={17} /> Download for Windows
               </a>
               <a href="#system" className="btn btn--ghost btn--lg">

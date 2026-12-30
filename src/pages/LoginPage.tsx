@@ -108,7 +108,7 @@ export default function LoginPage() {
       if (next === 'download') {
         window.sessionStorage.removeItem('sdes_after_login');
         navigate('/');
-        setTimeout(() => document.getElementById('download-section')?.scrollIntoView({ behavior: 'smooth' }), 180);
+        setTimeout(() => document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' }), 180);
       }
     } catch {}
   };

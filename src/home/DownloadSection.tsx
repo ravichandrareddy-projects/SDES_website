@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Download, Sparkles } from 'lucide-react';
 import { BrandImg, WindowsLogo } from '../components/BrandIcon';
+import { requestGatedDownload } from '../components/DownloadGateModal';
 import ScrollWords from '../components/ScrollWords';
 
 type VersionManifest = {
@@ -101,7 +102,12 @@ export default function DownloadSection() {
               Guardian, reports and automatic updates.
             </p>
             <div className="dl-card__actions">
-              <a href="/SDES_V3_Setup.exe" download className="btn btn--primary">
+              <a
+                href="/SDES_V3_Setup.exe"
+                download
+                onClick={(e) => requestGatedDownload(e, '/SDES_V3_Setup.exe', 'Windows Installer (.exe)')}
+                className="btn btn--primary"
+              >
                 <Download size={16} /> Download .exe
               </a>
               <Link to="/setup#windows" className="dl-card__link">
@@ -139,7 +145,12 @@ export default function DownloadSection() {
               when published, or builds locally with Xcode tools.
             </p>
             <div className="dl-card__actions">
-              <a href="/install-sdes-mac.command" download className="btn btn--ghost btn--sm">
+              <a
+                href="/install-sdes-mac.command"
+                download
+                onClick={(e) => requestGatedDownload(e, '/install-sdes-mac.command', 'macOS Installer (.command)')}
+                className="btn btn--ghost btn--sm"
+              >
                 <Download size={14} /> Download installer
               </a>
               <Link to="/setup#macos" className="dl-card__link">
@@ -175,10 +186,20 @@ export default function DownloadSection() {
               Native 64-bit packages with dedicated install commands for .rpm (RHEL / Fedora / openSUSE) and .deb (Debian / Ubuntu).
             </p>
             <div className="dl-card__actions dl-card__actions--stack">
-              <a href="/SDES_V3_x86_64.rpm" download className="btn btn--ghost btn--sm">
+              <a
+                href="/SDES_V3_x86_64.rpm"
+                download
+                onClick={(e) => requestGatedDownload(e, '/SDES_V3_x86_64.rpm', 'Linux RHEL / Fedora (.rpm)')}
+                className="btn btn--ghost btn--sm"
+              >
                 <Download size={14} /> .rpm (RHEL / Fedora / openSUSE) · 34.0 MB
               </a>
-              <a href="/SDES_V3_amd64.deb" download className="btn btn--ghost btn--sm">
+              <a
+                href="/SDES_V3_amd64.deb"
+                download
+                onClick={(e) => requestGatedDownload(e, '/SDES_V3_amd64.deb', 'Linux Debian / Ubuntu (.deb)')}
+                className="btn btn--ghost btn--sm"
+              >
                 <Download size={14} /> .deb (Debian / Ubuntu) · 34.0 MB
               </a>
             </div>
@@ -224,7 +245,12 @@ export default function DownloadSection() {
                   <BrandImg name="googleplay" size={16} /> Get it on Google Play
                 </a>
               ) : (
-                <a href="/sdoes-android.apk" download className="btn btn--primary btn--sm">
+                <a
+                  href="/sdoes-android.apk"
+                  download
+                  onClick={(e) => requestGatedDownload(e, '/sdoes-android.apk', 'Android App (.apk)')}
+                  className="btn btn--primary btn--sm"
+                >
                   <Download size={14} /> Download APK
                 </a>
               )}
@@ -263,7 +289,12 @@ export default function DownloadSection() {
               install it manually in under a minute.
             </p>
             <div className="dl-card__actions">
-              <a href="/sdes-browser-extension.zip" download className="btn btn--ghost btn--sm">
+              <a
+                href="/sdes-browser-extension.zip"
+                download
+                onClick={(e) => requestGatedDownload(e, '/sdes-browser-extension.zip', 'Browser Extension (.zip)')}
+                className="btn btn--ghost btn--sm"
+              >
                 <Download size={14} /> Download .zip
               </a>
               <Link to="/setup#extension" className="dl-card__link">

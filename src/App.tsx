@@ -5,6 +5,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import GlobalBackground from './components/GlobalBackground';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import DownloadGateModal from './components/DownloadGateModal';
 import GlassSlasher from './components/GlassSlasher';
 import ScytheCursor from './components/ScytheCursor';
 import ScrollProgress from './components/ScrollProgress';
@@ -53,6 +54,7 @@ export default function App() {
             </main>
             <Footer />
           </div>
+          <DownloadGateModal />
           <GlassSlasher />
           <ScytheCursor />
         </MotionConfig>

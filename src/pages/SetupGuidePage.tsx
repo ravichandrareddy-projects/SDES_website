@@ -16,6 +16,7 @@ import {
   Monitor,
 } from 'lucide-react';
 import { BrandImg, WindowsLogo } from '../components/BrandIcon';
+import { requestGatedDownload } from '../components/DownloadGateModal';
 
 function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
@@ -99,7 +100,12 @@ export default function SetupGuidePage() {
             start enforcing.
           </p>
           <div className="page__hero-actions">
-            <a href="/SDES_V3_Setup.exe" download className="btn btn--primary">
+            <a
+              href="/SDES_V3_Setup.exe"
+              download
+              onClick={(e) => requestGatedDownload(e, '/SDES_V3_Setup.exe', 'Windows Installer (.exe)')}
+              className="btn btn--primary"
+            >
               <WindowsLogo size={16} /> Download for Windows
             </a>
             <Link to="/" className="btn btn--ghost">
@@ -123,7 +129,13 @@ export default function SetupGuidePage() {
               { name: 'Android app — early access', meta: 'Manual APK · v1.8.0 · Google Play soon', href: '/sdoes-android.apk', icon: <Smartphone size={20} /> },
               { name: 'Browser extension', meta: 'v1.5.0 · .zip · 382 KB', href: '/sdes-browser-extension.zip', icon: <Puzzle size={20} /> },
             ].map((d) => (
-              <a key={d.name} href={d.href} download className="dl-quick__item">
+              <a
+                key={d.name}
+                href={d.href}
+                download
+                onClick={(e) => requestGatedDownload(e, d.href, d.name)}
+                className="dl-quick__item"
+              >
                 <span className="dl-quick__icon">{d.icon}</span>
                 <span>
                   <strong>{d.name}</strong>
