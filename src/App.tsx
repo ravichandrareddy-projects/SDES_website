@@ -14,9 +14,23 @@ import SetupGuidePage from './pages/SetupGuidePage';
 import LoginPage from './pages/LoginPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
+import { searchPages, siteOrigin } from './searchPages';
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    const path = pathname.replace(/\/+$/, '') || '/';
+    const page = searchPages[path];
+    if (!page) return;
+    document.title = page.title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', siteOrigin + path);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', siteOrigin + path);
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')
+      .forEach(tag => tag.setAttribute('content', page.description));
+    document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')
+      .forEach(tag => tag.setAttribute('content', page.title));
+  }, [pathname]);
 
   useEffect(() => {
     if (hash) {

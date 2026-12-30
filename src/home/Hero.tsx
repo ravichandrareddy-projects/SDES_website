@@ -84,9 +84,9 @@ export default function Hero() {
               transition={{ duration: 0.75, delay: 0.34 }}
               className="hero__lead"
             >
-              SDOES is a local-first enforcement OS that blocks distractions, runs your
-              schedules, and makes focus non-negotiable — on Windows, macOS, Linux and the
-              browser. Android is on its way to Google Play.
+              SDOES combines a study scheduler, focus timer and distraction blocker.
+              Choose the apps and websites you need for each session. SDOES keeps
+              distractions out of the way until your timer ends.
             </motion.p>
 
             <motion.div

@@ -105,11 +105,12 @@ export default function Faq() {
                   <Plus size={18} className="faq__icon" />
                 </button>
                 <AnimatePresence initial={false}>
-                  {isOpen && (
+                  {(
                     <motion.div
                       id={`faq-panel-${i}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
+                      aria-hidden={!isOpen}
+                      initial={false}
+                      animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3, ease: 'easeOut' }}
                       className="faq__a-wrap"
