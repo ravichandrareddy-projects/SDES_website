@@ -1,4 +1,4 @@
-# SDES Website — Token-Safe Agent Map
+# SDOES Website — Token-Safe Agent Map
 
 Read this first before searching `SDES_website`.
 
@@ -25,7 +25,7 @@ Do **not** move these files — live URLs, scripts, and auto-updater depend on t
 - `src/lib/supabaseConfig.ts` — Env-driven `VITE_SUPABASE_URL` & `VITE_SUPABASE_ANON_KEY` (no hardcoded secrets) + `localStorage` session helpers.
 - `src/pages/LoginPage.tsx` — `/login` Supabase Auth (Google + Email/Password), validates loopback callback (`127.0.0.1`/`localhost`) and redirects tokens back to desktop app.
 - `src/pages/SetupGuidePage.tsx` / `PossibilitiesPage.tsx` — Secondary pages.
-- `src/components/Navbar.tsx` — Logo + `<SdesWordmark />`, nav links, **Sign In** pill, **Download SDES**, theme toggle, mobile drawer.
+- `src/components/Navbar.tsx` — Logo + `<SdesWordmark />`, nav links, **Sign In** pill, **Download SDOES**, theme toggle, mobile drawer.
 - `src/components/SdesWordmark.tsx` — Reusable gradient `S`/`D`/`S` + bright blinking red `E`.
 - `src/components/Hero.tsx` — Main hero banner using `<SdesWordmark />`.
 - `src/components/DownloadModal.tsx` — Tester access code gate (SHA-256 hashed only), direct download button & terminal commands (Privacy Policy shown during **installation**, not pre-download).

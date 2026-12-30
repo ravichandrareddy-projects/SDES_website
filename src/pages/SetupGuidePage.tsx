@@ -18,7 +18,7 @@ interface Step {
 const steps: Step[] = [
   {
     num: '01',
-    title: 'Download SDES Packages',
+    title: 'Download SDOES Packages',
     badge: 'Acquisition',
     color: '#00f0ff',
     desc: 'Pick your OS installer (Windows, Linux, or macOS) and the Browser Extension ZIP.',
@@ -26,7 +26,7 @@ const steps: Step[] = [
   },
   {
     num: '02',
-    title: 'Install SDES on Windows, Linux, or macOS',
+    title: 'Install SDOES on Windows, Linux, or macOS',
     badge: 'Installation',
     color: '#a5b4fc',
     desc: 'Run the 1-file installer or paste the terminal command for your OS.',
@@ -46,7 +46,7 @@ const steps: Step[] = [
     desc: 'Load the extension unpacked into Chrome/Edge and keep it active.',
     detail: 'Follow these exact steps to load and keep your browser extension active without Chrome removing it:',
     extraList: [
-      '1. Extract sdes-browser-extension.zip into a permanent folder (e.g., C:\\SDES_Extension or C:\\Program Files\\SDES\\Extension). Do NOT leave it in temporary Download folders.',
+      '1. Extract sdes-browser-extension.zip into a permanent folder (e.g., C:\\SDES_Extension or C:\\Program Files\\SDOES\\Extension). Do NOT leave it in temporary Download folders.',
       '2. Open Google Chrome (or Edge/Brave/Opera) and type chrome://extensions/ in the URL bar.',
       '3. Toggle Developer Mode ON in the top-right corner.',
       '4. Click Load Unpacked at the top-left and pick your extracted sdes-browser-extension folder.',
@@ -59,7 +59,7 @@ const steps: Step[] = [
     badge: 'Optional Hardware Sync',
     color: '#00FF41',
     desc: 'Optionally pair your Android app or run standalone on PC.',
-    detail: 'Mobile pairing is entirely optional. SDES V3 Desktop Enforcer runs 100% independently on your PC. If desired, click "Pair Mobile (Optional)" in the desktop sidebar to sync focus sessions.',
+    detail: 'Mobile pairing is entirely optional. SDOES V3 Desktop Enforcer runs 100% independently on your PC. If desired, click "Pair Mobile (Optional)" in the desktop sidebar to sync focus sessions.',
   },
   {
     num: '05',
@@ -67,7 +67,7 @@ const steps: Step[] = [
     badge: 'Lockdown',
     color: '#ff0055',
     desc: 'Press Enforce. The system takes over.',
-    detail: 'Click "Start Enforcement". SDES immediately activates all configured rules. Blocked apps are killed in under 50ms, restricted sites are redirected to the Cyberpunk warning canvas, and mobile heartbeats monitor total focus.',
+    detail: 'Click "Start Enforcement". SDOES immediately activates all configured rules. Blocked apps are killed in under 50ms, restricted sites are redirected to the Cyberpunk warning canvas, and mobile heartbeats monitor total focus.',
   },
 ];
 
@@ -114,7 +114,7 @@ export default function SetupGuidePage() {
             fontSize: 'clamp(2.5rem, 5vw, 4rem)', letterSpacing: '-0.02em',
             lineHeight: 1.1, color: headingColor, marginBottom: '20px',
           }}>
-            Complete SDES Setup &{' '}
+            Complete SDOES Setup &{' '}
             <span style={{ color: accent }}>Chrome Rules</span>
           </h1>
 
@@ -358,7 +358,7 @@ export default function SetupGuidePage() {
             color: textColor, fontSize: '16px', marginBottom: '28px',
             fontFamily: "'Inter', sans-serif",
           }}>
-            Ready to enforce your goals with SDES V3?
+            Ready to enforce your goals with SDOES V3?
           </p>
           <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <a

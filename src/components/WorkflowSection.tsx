@@ -12,7 +12,7 @@ export default function WorkflowSection() {
     {
       num: '01', color: CYAN,
       title: 'Environment Lockdown',
-      desc: 'Upon execution, SDES seizes control of the active workspace. Distracting processes are identified and terminated. Web traffic is routed through the enforcement proxy. The device is now a secure facility.',
+      desc: 'Upon execution, SDOES seizes control of the active workspace. Distracting processes are identified and terminated. Web traffic is routed through the enforcement proxy. The device is now a secure facility.',
     },
     {
       num: '02', color: '#a5b4fc',
@@ -112,7 +112,7 @@ export default function WorkflowSection() {
             lineHeight: '1.75',
             fontSize: '1.05rem',
           }}>
-            The modern digital environment is built for distraction. Every interface is optimized to harvest your attention. SDES was engineered to destroy this dynamic entirely.
+            The modern digital environment is built for distraction. Every interface is optimized to harvest your attention. SDOES was engineered to destroy this dynamic entirely.
           </p>
 
           {phases.map(({ num, color, title, desc }) => (

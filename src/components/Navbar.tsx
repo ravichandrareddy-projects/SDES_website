@@ -8,7 +8,7 @@ import { loadWebSession, type WebAuthSession } from '../lib/supabaseConfig';
 
 const navLinks = [
   { id: 'home',          label: 'Home',                  section: 'hero',      route: '/' },
-  { id: 'about',         label: 'About SDES',            section: 'sdes-main', route: '/' },
+  { id: 'about',         label: 'About SDOES',            section: 'sdes-main', route: '/' },
   { id: 'workflow',      label: 'Workflow',              section: 'workflow',  route: '/' },
   { id: 'possibilities', label: 'Endless Possibilities', section: null,        route: '/possibilities' },
   { id: 'setup',         label: 'Setup Guide',           section: null,        route: '/setup' },
@@ -173,7 +173,7 @@ export default function Navbar() {
         >
           <img
             src="/sdes-logo.png"
-            alt="SDES Logo"
+            alt="SDOES Logo"
             width={isMobile ? 26 : 30}
             height={isMobile ? 26 : 30}
             style={{
@@ -343,7 +343,7 @@ export default function Navbar() {
               whiteSpace: 'nowrap',
             }}
           >
-            {isMobile ? 'Download' : 'Download SDES'}
+            {isMobile ? 'Download' : 'Download SDOES'}
           </button>
 
           {isMobile && (

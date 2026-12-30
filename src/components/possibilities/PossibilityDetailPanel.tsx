@@ -81,7 +81,7 @@ export default function PossibilityDetailPanel({
           </p>
         </div>
 
-        {/* Problem vs SDES Solution */}
+        {/* Problem vs SDOES Solution */}
         <div className="grid grid-cols-1 gap-3">
           <div className="p-3.5 rounded-xl bg-rose-950/20 border border-rose-500/20">
             <h4 className="text-[10px] font-bold text-rose-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
@@ -92,7 +92,7 @@ export default function PossibilityDetailPanel({
 
           <div className="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-500/20">
             <h4 className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5" /> SDES Enforcement Solution
+              <CheckCircle2 className="w-3.5 h-3.5" /> SDOES Enforcement Solution
             </h4>
             <p className="text-slate-300 leading-relaxed text-[11px]">{node.solution}</p>
           </div>

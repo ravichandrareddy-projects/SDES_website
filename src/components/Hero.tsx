@@ -61,7 +61,7 @@ export default function Hero() {
             boxShadow: isDark ? `0 0 8px ${CYAN}` : '0 0 8px #6366f1',
             flexShrink: 0,
           }} />
-          SDES Ecosystem Showcase
+          SDOES Ecosystem Showcase
         </motion.div>
 
         {/* Main Heading */}

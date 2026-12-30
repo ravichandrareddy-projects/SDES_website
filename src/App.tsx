@@ -114,17 +114,17 @@ function Home() {
 
       <div id="sdes-main" style={{ position: 'relative' }}>
         <CanvasSequence folderPath="/frames/SDES_FRAMES_MAIN" frameCount={150} pinDuration={3000} />
-        <TextSection badge="Discipline Enforcement OS" badgeColor={CYAN} title="SDES V3: The Full" accentWord="System" accentColor={CYAN}
-          paragraphs={["SDES is not a productivity app. It is a personal enforcement operating system — built for those who are tired of managing themselves manually.", "SDES manages it for you. Automatically, relentlessly, without negotiation. Four systems. One mission. Total focus. Total discipline. Total control.", "Your goals do not wait for motivation. SDES makes sure you never have to wait either."]} />
+        <TextSection badge="Discipline Enforcement OS" badgeColor={CYAN} title="SDOES V3: The Full" accentWord="System" accentColor={CYAN}
+          paragraphs={["SDOES is not a productivity app. It is a personal enforcement operating system — built for those who are tired of managing themselves manually.", "SDOES manages it for you. Automatically, relentlessly, without negotiation. Four systems. One mission. Total focus. Total discipline. Total control.", "Your goals do not wait for motivation. SDOES makes sure you never have to wait either."]} />
       </div>
 
       <CanvasSequence folderPath="/frames/STRICT_FRAMES" frameCount={120} pinDuration={2500} />
       <TextSection badge="Enforcement Layer 01" badgeColor={CYAN} title="S - Strict" accentWord="Mode" accentColor={CYAN}
-        paragraphs={["You are now in a restricted environment. Think of it as a locked room built entirely for one purpose — your work.", "No social media. No entertainment. No browser tabs that don't serve your mission. SDES enforces this boundary automatically.", "You will sit. You will focus. You will complete what you started. Not because you feel motivated, but because the system leaves you no other option.", "This is not restriction. This is the architecture of achievement."]} />
+        paragraphs={["You are now in a restricted environment. Think of it as a locked room built entirely for one purpose — your work.", "No social media. No entertainment. No browser tabs that don't serve your mission. SDOES enforces this boundary automatically.", "You will sit. You will focus. You will complete what you started. Not because you feel motivated, but because the system leaves you no other option.", "This is not restriction. This is the architecture of achievement."]} />
 
       <CanvasSequence folderPath="/frames/DISCIPLINE_FRAMES" frameCount={120} pinDuration={2500} />
       <TextSection badge="Consistency Protocol" badgeColor="#a5b4fc" title="D - Discipline" accentWord="Engine" accentColor={isDark ? '#a5b4fc' : '#6366f1'}
-        paragraphs={["Motivation is a feeling. Feelings are unreliable. Systems are not.", "SDES does not ask how you feel today. It asks what is scheduled for today. Then it makes sure you do it.", "Every day you open SDES — your schedule is already waiting. Your tasks are already loaded. Your session has already begun.", "One session builds a habit. One habit builds an identity. One identity changes everything. You will not miss a day."]} />
+        paragraphs={["Motivation is a feeling. Feelings are unreliable. Systems are not.", "SDOES does not ask how you feel today. It asks what is scheduled for today. Then it makes sure you do it.", "Every day you open SDOES — your schedule is already waiting. Your tasks are already loaded. Your session has already begun.", "One session builds a habit. One habit builds an identity. One identity changes everything. You will not miss a day."]} />
 
       <CanvasSequence folderPath="/frames/EGO_FRAMES" frameCount={150} pinDuration={3000} />
       <TextSection badge="Threat Termination" badgeColor={PINK} title="E - EGO" accentWord="Enforcer" accentColor={PINK}
@@ -132,7 +132,7 @@ function Home() {
 
       <CanvasSequence folderPath="/frames/SYSTEM_FRAMES" frameCount={150} pinDuration={3000} />
       <TextSection badge="Core System Status" badgeColor="#00FF41" title="S - The Full" accentWord="System" accentColor="#00FF41"
-        paragraphs={["Strict, Discipline, Ego — all running. The system is not four features. It is one organism.", "You open your laptop — SDES is already waiting. You open your browser — SDES is already watching.", "There is no gap between sessions. There is no gap between your goals and your execution.", "SDES is not something you use. SDES is something you live inside."]} />
+        paragraphs={["Strict, Discipline, Ego — all running. The system is not four features. It is one organism.", "You open your laptop — SDOES is already waiting. You open your browser — SDOES is already watching.", "There is no gap between sessions. There is no gap between your goals and your execution.", "SDOES is not something you use. SDOES is something you live inside."]} />
 
       {/* ── Download ── */}
       <section id="download-section" style={{
@@ -150,7 +150,7 @@ function Home() {
           Build The <span style={{ color: CYAN }}>Target.</span>
         </h2>
         <p style={{ color: isDark ? '#64748b' : '#64748b', fontSize: '16px', marginBottom: 'clamp(36px, 6vw, 64px)', textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>
-          Let SDES build the discipline.
+          Let SDOES build the discipline.
         </p>
 
         {/* Primary Desktop Platforms: Windows, Linux, macOS (clean cards — click opens dedicated OS download & commands) */}
@@ -179,7 +179,7 @@ function Home() {
           />
           <DownloadCard
             title="macOS (MacBook)"
-            subtitle="1-click macOS installer — installs SDES V3.app into /Applications on Apple Silicon & Intel."
+            subtitle="1-click macOS installer — installs SDOES V3.app into /Applications on Apple Silicon & Intel."
             status="AVAILABLE"
             icon={Apple}
             accentColor="#a78bfa"
@@ -262,10 +262,10 @@ function AppContent() {
         }}>
           <SdesWordmark />
         </h2>
-        <div style={{ color: isDark ? '#64748b' : '#64748b', fontSize: '12px', letterSpacing: '0.3em', marginBottom: '24px', textTransform: 'uppercase' as const, fontWeight: 600 }}>
-          Strict · Discipline · <span className="sdes-logo-letter-e">E</span>go · System
+        <div style={{ color: isDark ? '#64748b' : '#64748b', fontSize: 12, letterSpacing: '0.26em', marginBottom: '24px', textTransform: 'uppercase' as const, fontWeight: 600 }}>
+          Strict · Discipline · <span className="sdes-logo-letter-e">O</span>bsessed · <span className="sdes-logo-letter-e">E</span>go · System
         </div>
-        <div style={{ color: isDark ? '#334155' : '#94a3b8', fontSize: '12px' }}>© 2025 SDES. All rights reserved.</div>
+        <div style={{ color: isDark ? '#334155' : '#94a3b8', fontSize: '12px' }}>© 2025 SDOES. All rights reserved.</div>
       </footer>
     </main>
   );

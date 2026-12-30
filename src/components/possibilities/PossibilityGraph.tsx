@@ -129,7 +129,7 @@ export default function PossibilityGraph({
           })}
         </svg>
 
-        {/* Center SDES Core Node */}
+        {/* Center SDOES Core Node */}
         {centerNode && (
           <motion.div
             whileHover={{ scale: 1.1 }}
@@ -145,9 +145,9 @@ export default function PossibilityGraph({
               <Shield className="w-5 h-5 text-purple-400" />
             </div>
             <span className="text-[10px] font-mono tracking-widest text-purple-400 font-bold uppercase">
-              SDES KERNEL
+              SDOES KERNEL
             </span>
-            <span className="text-xs font-black text-white text-center tracking-tight">SDES Core</span>
+            <span className="text-xs font-black text-white text-center tracking-tight">SDOES Core</span>
           </motion.div>
         )}
 

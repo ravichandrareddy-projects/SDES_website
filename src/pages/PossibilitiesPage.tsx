@@ -91,7 +91,7 @@ export default function PossibilitiesPage() {
             maxWidth: '480px',
           }}
         >
-          We are crafting the interactive SDES Ecosystem architecture showcase. Check back soon for upcoming focus modules and workflows.
+          We are crafting the interactive SDOES Ecosystem architecture showcase. Check back soon for upcoming focus modules and workflows.
         </p>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px' }}>
@@ -140,7 +140,7 @@ export default function PossibilitiesPage() {
             }}
           >
             <Sparkles size={16} />
-            Download SDES V3
+            Download SDOES V3
           </button>
         </div>
       </motion.div>

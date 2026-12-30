@@ -1,5 +1,5 @@
 /**
- * SDES V3 — Single Supabase Configuration (Website)
+ * SDOES V3 — Single Supabase Configuration (Website)
  *
  * Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in Vercel Environment Variables
  * OR paste your keys directly below (both are safe public anon/client keys).

@@ -21,6 +21,7 @@ export default function SdesWordmark() {
       >
         D
       </span>
+      <span className="sdes-logo-letter-e">O</span>
       <span className="sdes-logo-letter-e">E</span>
       <span
         style={{

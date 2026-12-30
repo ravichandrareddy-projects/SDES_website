@@ -58,7 +58,7 @@ async function fetchSupabaseUser(accessToken: string): Promise<{
   const meta = (data.user_metadata || {}) as Record<string, unknown>;
   const appMeta = (data.app_metadata || {}) as Record<string, unknown>;
   const displayName = String(
-    meta.full_name || meta.name || email.split('@')[0] || 'SDES User',
+    meta.full_name || meta.name || email.split('@')[0] || 'SDOES User',
   );
   const provider = String(appMeta.provider || 'email');
   return { uid: String(data.id || ''), email, displayName, provider };
@@ -257,7 +257,7 @@ export default function LoginPage() {
         <div style={{ textAlign: 'center', marginBottom: '22px' }}>
           <img
             src="/sdes-logo.png"
-            alt="SDES Logo"
+            alt="SDOES Logo"
             style={{
               width: 48,
               height: 48,
@@ -286,7 +286,7 @@ export default function LoginPage() {
             }}
           >
             {hasDesktopRequest
-              ? 'Sign in to connect your SDES V3 desktop app'
+              ? 'Sign in to connect your SDOES V3 desktop app'
               : 'Free Early Access (v1) — Sign in with Google or Email'}
           </p>
         </div>
@@ -319,7 +319,7 @@ export default function LoginPage() {
           <div style={{ textAlign: 'center', padding: '18px 8px' }}>
             <CheckCircle2 size={40} color="#22c55e" style={{ margin: '0 auto 10px' }} />
             <div style={{ fontSize: '16px', fontWeight: 800, color: isDark ? '#fff' : '#0f172a' }}>
-              Connecting to SDES V3…
+              Connecting to SDOES V3…
             </div>
             <p style={{ fontSize: '13px', color: isDark ? '#94a3b8' : '#475569', marginTop: '6px' }}>
               Returning your login session to the desktop app. You can close this tab after it opens.

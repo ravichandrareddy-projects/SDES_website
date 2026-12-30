@@ -162,7 +162,7 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
     },
     macos: {
       title: 'Download for macOS',
-      subtitle: 'Apple Silicon & Intel · Installs SDES V3.app',
+      subtitle: 'Apple Silicon & Intel · Installs SDOES V3.app',
       accent: '#a78bfa',
       Icon: Apple,
       options: [
@@ -172,7 +172,7 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
           fileLabel: 'Download install-sdes-mac.command',
           downloadUrl: '/install-sdes-mac.command',
           command: `curl -fsSL "${origin}/install-sdes-mac.command" -o install-sdes-mac.command && chmod +x install-sdes-mac.command && ./install-sdes-mac.command`,
-          note: 'Installs SDES V3.app into /Applications cleanly via Terminal.',
+          note: 'Installs SDOES V3.app into /Applications cleanly via Terminal.',
         },
       ],
     },
@@ -343,7 +343,7 @@ export default function DownloadModal({ platform, onClose }: DownloadModalProps)
                 Sign In Required to Download
               </div>
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: '12.5px', lineHeight: 1.5, margin: '0 0 16px', color: isDark ? '#94a3b8' : '#475569' }}>
-                Please sign in or create a free SDES account first to download {cfg.title.replace('Download for ', '')} builds.
+                Please sign in or create a free SDOES account first to download {cfg.title.replace('Download for ', '')} builds.
               </p>
               <button
                 type="button"

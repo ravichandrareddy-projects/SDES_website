@@ -3,7 +3,7 @@ import React from 'react';
 interface TerminalPanelProps {
   lines: string[];
   accentColor: string; // e.g. '#00D4FF' (cyan), '#9B30FF' (purple), '#CC1100' (red), '#00FF41' (green)
-  title: string;       // e.g. "strict_mode.exe — SDES Terminal"
+  title: string;       // e.g. "strict_mode.exe — SDOES Terminal"
   showLineNumbers?: boolean;
 }
 
@@ -99,13 +99,13 @@ export default function TerminalPanel({
       return <span key={wordIndex} className="text-[#00D4FF] font-bold mr-2">{word}</span>;
     }
 
-    // "SDES"
-    if (wordContent === 'SDES') {
+    // "SDOES"
+    if (wordContent === 'SDOES') {
       return <span key={wordIndex} className="text-[#00FF41] font-bold mr-2">{wordContent}</span>;
     }
 
     // Highlight key values
-    if (wordContent === 'Strict,' || wordContent === 'Discipline,' || wordContent === 'Ego') {
+    if (wordContent === 'Strict,' || wordContent === 'Discipline,' || wordContent === 'Obsessed,' || wordContent === 'Ego') {
       return <span key={wordIndex} className="font-bold mr-2 text-white">{word}</span>;
     }
 

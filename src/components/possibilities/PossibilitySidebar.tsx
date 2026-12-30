@@ -75,7 +75,7 @@ export default function PossibilitySidebar({
               <Network className="w-4 h-4 text-purple-400" />
             </div>
             <div>
-              <h2 className="text-xs font-bold tracking-widest text-white uppercase">SDES Possibilities</h2>
+              <h2 className="text-xs font-bold tracking-widest text-white uppercase">SDOES Possibilities</h2>
               <span className="text-[10px] text-purple-400 font-mono">28 System Modules</span>
             </div>
           </div>
