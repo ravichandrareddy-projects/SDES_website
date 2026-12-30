@@ -5,7 +5,7 @@ import { useTheme } from '../context/ThemeContext';
 import SdesWordmark from '../components/SdesWordmark';
 
 const UPDATED_DATE = 'December 30, 2026';
-const CONTACT_EMAIL = 'valtoyreddy@gmail.com';
+const CONTACT_EMAIL = 'sdoes141225@gmail.com';
 
 export default function TermsPage() {
   const { theme } = useTheme();

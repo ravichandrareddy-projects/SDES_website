@@ -274,7 +274,7 @@ function AppContent() {
           <span style={{ color: isDark ? '#334155' : '#cbd5e1' }}>·</span>
           <Link to="/terms" style={{ color: isDark ? '#94a3b8' : '#475569', textDecoration: 'none' }}>Terms &amp; Conditions</Link>
           <span style={{ color: isDark ? '#334155' : '#cbd5e1' }}>·</span>
-          <a href="mailto:valtoyreddy@gmail.com" style={{ color: isDark ? '#94a3b8' : '#475569', textDecoration: 'none' }}>Contact</a>
+          <a href="mailto:sdoes141225@gmail.com" style={{ color: isDark ? '#94a3b8' : '#475569', textDecoration: 'none' }}>Contact</a>
         </div>
         <div style={{ color: isDark ? '#334155' : '#94a3b8', fontSize: '12px' }}>© 2026 SDOES. All rights reserved.</div>
       </footer>
