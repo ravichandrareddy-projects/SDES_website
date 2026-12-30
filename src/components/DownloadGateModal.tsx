@@ -29,15 +29,6 @@ async function sha256Hex(text: string): Promise<string> {
     .join('');
 }
 
-function isTesterUnlocked(): boolean {
-  try {
-    const saved = window.localStorage.getItem(WEBSITE_TESTER_KEY);
-    return !!saved && TESTER_ACCESS_HASHES.has(saved);
-  } catch {
-    return false;
-  }
-}
-
 function triggerDownload(url: string) {
   const a = document.createElement('a');
   a.href = url;
@@ -54,16 +45,10 @@ export interface DownloadRequest {
 
 /**
  * Global Download Gate:
- *  - If user is signed in AND tester code is already unlocked → downloads immediately.
- *  - Otherwise opens the modal: Step 1 (Sign In via Supabase) → Step 2 (Tester Access Code).
+ *  ALWAYS prompts Step 1 (Sign In via Supabase) → Step 2 (Tester Access Code) on EVERY download.
  */
 export function requestGatedDownload(e: React.MouseEvent, url: string, label: string) {
   e.preventDefault();
-  const user = loadWebSession();
-  if (user && isTesterUnlocked()) {
-    triggerDownload(url);
-    return;
-  }
   window.dispatchEvent(
     new CustomEvent<DownloadRequest>('sdes-request-download', { detail: { url, label } }),
   );
@@ -73,18 +58,25 @@ export default function DownloadGateModal() {
   const navigate = useNavigate();
   const [req, setReq] = useState<DownloadRequest | null>(null);
   const [webUser, setWebUser] = useState<WebAuthSession | null>(() => loadWebSession());
-  const [unlocked, setUnlocked] = useState<boolean>(() => isTesterUnlocked());
+  const [unlocked, setUnlocked] = useState<boolean>(false);
   const [codeInput, setCodeInput] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [verifying, setVerifying] = useState(false);
 
   useEffect(() => {
+    // Clear any previously cached unlock so every download requires a fresh code entry.
+    try {
+      window.localStorage.removeItem(WEBSITE_TESTER_KEY);
+    } catch {
+      /* ignore */
+    }
+
     const onAuth = () => setWebUser(loadWebSession());
     const onRequest = (ev: Event) => {
       const detail = (ev as CustomEvent<DownloadRequest>).detail;
       if (!detail?.url) return;
       setWebUser(loadWebSession());
-      setUnlocked(isTesterUnlocked());
+      setUnlocked(false);
       setError(null);
       setCodeInput('');
       setReq(detail);
@@ -119,13 +111,9 @@ export default function DownloadGateModal() {
     try {
       const hash = await sha256Hex(normalized);
       if (TESTER_ACCESS_HASHES.has(hash)) {
-        try {
-          window.localStorage.setItem(WEBSITE_TESTER_KEY, hash);
-        } catch {
-          /* ignore */
-        }
         setUnlocked(true);
         triggerDownload(req.url);
+        setCodeInput('');
       } else {
         setError('Invalid tester access code');
       }
