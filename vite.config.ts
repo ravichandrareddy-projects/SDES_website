@@ -28,6 +28,9 @@ export default defineConfig({
         const keywords = template.match(/<meta name="keywords"[^>]*>/)?.[0]
         if (!keywords) throw new Error('Missing site keywords')
         await writeFile(join(dir, 'about.html'), overview.replace('<!-- keywords -->', () => keywords))
+        const summary = overview.match(/<main>[\s\S]*?<\/main>/)?.[0]
+        const styles = overview.match(/<style>([\s\S]*?)<\/style>/)?.[1]
+        if (!summary || !styles) throw new Error('Missing app overview')
         for (const [path, page] of Object.entries(searchPages)) {
           const title = escapeHtml(page.title)
           const description = escapeHtml(page.description)
@@ -40,7 +43,15 @@ export default defineConfig({
             .replace(/(<meta (?:name|property)="(?:og:|twitter:)?description"\s+content=")[^"]+/g, `$1${description}`)
           // The software and FAQ markup describes only the landing page.
           if (path !== '/') html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
-          if (path !== '/') {
+          if (path === '/') {
+            // First paint works even if the animation bundle fails. React replaces it on mount.
+            const css = styles.replace('body {', ':scope {')
+            html = html
+              .replace('</head>', () => '<style>@scope (#root > .overview) {' + css + '}</style></head>')
+              .replace(/<div id="root"><\/div>\s*<noscript>[\s\S]*?<\/noscript>/,
+                () => '<div id="root"><div class="overview">' + summary + '</div></div>')
+            if (!html.includes('class="overview"')) throw new Error('Missing public homepage')
+          } else {
             const legalPage = path === '/privacy' ? PrivacyPolicyPage : path === '/terms' ? TermsPage : null
             const content = legalPage
               ? renderToStaticMarkup(createElement(StaticRouter, { location: path }, createElement(legalPage)))

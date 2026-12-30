@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/pages.xml", "destination": "/sitemap.xml" },
     { "source": "/about", "destination": "/about.html" },
     { "source": "/setup", "destination": "/setup.html" },
     { "source": "/login", "destination": "/login.html" },
