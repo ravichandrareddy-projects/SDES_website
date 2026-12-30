@@ -1,0 +1,41 @@
+# SDOES — Complete Product & Technical Overview (llms-full.txt)
+
+## Overview
+**SDOES** (*Strict · Discipline · Obsessed · EGO · System*) is a personal productivity and focus enforcement system designed for students, developers, exam aspirants, and deep workers. Unlike simple to-do lists or timers, SDOES enforces scheduled focus blocks by pausing distracting applications and websites until the session completes.
+
+- **Official Website:** https://sdoes.indevs.in/
+- **Current Desktop Release:** v0.2.0 (auto-updating via https://sdoes.indevs.in/version.json)
+- **Current Android Release:** v1.8.0 (direct APK download)
+- **Current Browser Extension:** v1.5.0 (Chrome, Edge, Brave, Firefox)
+- **Pricing:** Free Early Access (v1). No subscription wall.
+- **Support / Contact:** sdoes141225@gmail.com
+
+## Core Architecture
+1. **Strict Mode (App & Site Shield):** Pauses distracting apps (Windows close or overlay mode) and distracting websites (such as Instagram, YouTube Shorts, social media feeds) until your active focus session completes.
+2. **Discipline Engine (Smart Schedule Builder):** Plan daily or weekly study/work schedules. When a scheduled session begins, your required apps, websites, and study files launch together in 1 click.
+3. **Obsession Loop (Streaks & Ledger):** Tracks focused hours, daily scores out of 100, and multi-day streaks locally on device.
+4. **EGO Guardian:** A lightweight local 3D WebGL focus guardian ("Reaper") that intercepts blocked apps and reminds users to stay locked in until their timer finishes.
+5. **Local-First Privacy:** Schedules, focus logs, and rules are stored locally on the user's device in SQLite. Optional AI schedule prompts are text-only and user-initiated.
+
+## Google Sign-In & Data Safety
+- Authentication is powered by Supabase Auth (Email/Password or optional Google Sign-In).
+- Google Sign-In requests **only basic profile identity**: email address and display name.
+- SDOES does **not** request access to Gmail, Google Drive, Google Calendar, Google Contacts, or any restricted Google API scopes.
+- SDOES does **not** record screens, log keystrokes, sell user data, or generate/edit images or videos (zero AI NCII functionality).
+- Full Privacy Policy: https://sdoes.indevs.in/privacy
+- Full Terms & Conditions: https://sdoes.indevs.in/terms
+
+## Supported Platforms & Installation
+- **Windows 10 / 11 (x64):** Download `SDES_V3_Setup.exe` from https://sdoes.indevs.in/. During early unsigned releases, Windows Defender SmartScreen may display an "isn't commonly downloaded" prompt; choose "Keep anyway" / "More info → Run anyway" only when downloaded from the official domain `https://sdoes.indevs.in/`.
+- **Linux — Red Hat (RHEL), Fedora, openSUSE:** Download `SDES_V3_x86_64.rpm` and run `sudo dnf install -y ./SDES_V3_x86_64.rpm` (or `sudo zypper install -y ./SDES_V3_x86_64.rpm` on openSUSE).
+- **Linux — Debian, Ubuntu, Mint, Pop!_OS:** Download `SDES_V3_amd64.deb` and run `sudo apt install -y ./SDES_V3_amd64.deb`.
+- **macOS (Apple Silicon & Intel):** Download `install-sdes-mac.command` to install `SDOES.app` into `/Applications`.
+- **Android 8.0+:** Direct APK (`sdoes-android.apk`, v1.8.0) available on https://sdoes.indevs.in/ while Google Play listing is being prepared.
+- **Browser Extension (Chrome / Edge / Brave / Firefox):** Download `sdes-browser-extension.zip` (v1.5.0), extract, enable Developer Mode, and click "Load unpacked". Communicates strictly with the local desktop app over `127.0.0.1:4721`.
+
+## Frequently Asked Questions
+- **Is SDOES free?** Yes — Early Access v1 is free across Windows, macOS, Linux, Android, and the browser extension.
+- **Does SDOES work offline?** Yes — schedules, blocking, timers, streaks, and local reports work fully offline.
+- **How does SDOES compare to standard website blockers?** It combines desktop app enforcement, browser extension site blocking, automated scheduling with 1-click workspace launching, streak tracking, and local LAN phone sync in one local-first system.
+- **How do I update SDOES?** Desktop builds auto-check `https://sdoes.indevs.in/version.json` and update seamlessly with restart.
+- **How can I delete my account?** Email sdoes141225@gmail.com from your registered address to request deletion of your Supabase account record.

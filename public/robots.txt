@@ -1,4 +1,21 @@
 User-agent: *
 Allow: /
 
+# Explicitly allow major AI / LLM search crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://sdoes.indevs.in/sitemap.xml
+# LLM-friendly index: https://sdoes.indevs.in/llms.txt

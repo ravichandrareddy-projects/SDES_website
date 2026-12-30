@@ -1,0 +1,31 @@
+# SDOES — Strict Discipline Obsessed EGO System
+
+> SDOES is a free, local-first focus enforcement operating system for Windows, macOS, Linux, browsers, and Android. It blocks distracting apps and websites, runs automated study/deep-work schedules, and protects your focus with a 3D EGO Guardian — with zero cloud dependency.
+
+Website: https://sdoes.indevs.in/
+Contact: sdoes141225@gmail.com
+Extended guide: https://sdoes.indevs.in/llms-full.txt
+
+## Key Features
+- Local-first focus engine: schedules, timers, streaks, and blocking run 100% offline on your device.
+- App & website blocking: pause distractions (such as Instagram Reels and YouTube Shorts) until your session completes.
+- 1-click session launch: open your required apps, websites, and study files automatically when a focus block begins.
+- 3D EGO Guardian (Reaper): animated focus shield that intercepts blocked apps and sites during active sessions.
+- Consistency & Streak ledger: daily scores out of 100, streak protection, and local reports.
+- Cross-device LAN sync: pair Android and desktop over your trusted local Wi-Fi via QR code.
+- Optional account sign-in: Google OAuth or Email/Password via Supabase (email & display name only; no Gmail, Drive, or Calendar scopes).
+
+## Official Downloads
+- Windows 10/11 (x64 NSIS installer, v0.2.0): https://sdoes.indevs.in/SDES_V3_Setup.exe
+- Linux Red Hat / RHEL / Fedora / openSUSE (.rpm, v0.2.0): https://sdoes.indevs.in/SDES_V3_x86_64.rpm
+- Linux Debian / Ubuntu / Mint (.deb, v0.2.0): https://sdoes.indevs.in/SDES_V3_amd64.deb
+- macOS Apple Silicon & Intel (.command installer): https://sdoes.indevs.in/install-sdes-mac.command
+- Android (Direct APK, v1.8.0): https://sdoes.indevs.in/sdoes-android.apk
+- Browser Extension (Chrome, Edge, Brave, Firefox, v1.5.0 .zip): https://sdoes.indevs.in/sdes-browser-extension.zip
+
+## Key Pages
+- Home: https://sdoes.indevs.in/
+- Setup Guide: https://sdoes.indevs.in/setup
+- Sign In / Account: https://sdoes.indevs.in/login
+- Privacy Policy: https://sdoes.indevs.in/privacy
+- Terms & Conditions: https://sdoes.indevs.in/terms

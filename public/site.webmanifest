@@ -1,0 +1,21 @@
+{
+  "name": "SDOES — Strict Discipline Obsessed EGO System",
+  "short_name": "SDOES",
+  "description": "Local-first focus enforcement OS for Windows, macOS, Linux, browsers, and Android.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04060b",
+  "theme_color": "#00e5ff",
+  "icons": [
+    {
+      "src": "/sdes-logo.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/sdoes-oauth-logo.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}
