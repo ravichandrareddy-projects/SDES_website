@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Monitor, Apple, Terminal, Globe, Smartphone } from 'lucide-react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Link } from 'react-router-dom';
 
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import GlobalBackground from './components/GlobalBackground';
@@ -15,6 +15,8 @@ import SdesWordmark from './components/SdesWordmark';
 import SetupGuidePage from './pages/SetupGuidePage';
 import PossibilitiesPage from './pages/PossibilitiesPage';
 import LoginPage from './pages/LoginPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsPage from './pages/TermsPage';
 
 
 function SectionBadge({ text, color }: { text: string; color: string }) {
@@ -246,6 +248,8 @@ function AppContent() {
         <Route path="/setup" element={<SetupGuidePage />} />
         <Route path="/possibilities" element={<PossibilitiesPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/privacy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
       </Routes>
 
 
@@ -265,7 +269,14 @@ function AppContent() {
         <div style={{ color: isDark ? '#64748b' : '#64748b', fontSize: 12, letterSpacing: '0.26em', marginBottom: '24px', textTransform: 'uppercase' as const, fontWeight: 600 }}>
           Strict · Discipline · <span className="sdes-logo-letter-e">O</span>bsessed · <span className="sdes-logo-letter-e">E</span>go · System
         </div>
-        <div style={{ color: isDark ? '#334155' : '#94a3b8', fontSize: '12px' }}>© 2025 SDOES. All rights reserved.</div>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', flexWrap: 'wrap', marginBottom: '16px', fontSize: '12.5px', fontWeight: 600 }}>
+          <Link to="/privacy" style={{ color: isDark ? '#94a3b8' : '#475569', textDecoration: 'none' }}>Privacy Policy</Link>
+          <span style={{ color: isDark ? '#334155' : '#cbd5e1' }}>·</span>
+          <Link to="/terms" style={{ color: isDark ? '#94a3b8' : '#475569', textDecoration: 'none' }}>Terms &amp; Conditions</Link>
+          <span style={{ color: isDark ? '#334155' : '#cbd5e1' }}>·</span>
+          <a href="mailto:valtoyreddy@gmail.com" style={{ color: isDark ? '#94a3b8' : '#475569', textDecoration: 'none' }}>Contact</a>
+        </div>
+        <div style={{ color: isDark ? '#334155' : '#94a3b8', fontSize: '12px' }}>© 2026 SDOES. All rights reserved.</div>
       </footer>
     </main>
   );
