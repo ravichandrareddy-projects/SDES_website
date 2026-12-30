@@ -98,7 +98,7 @@ export default function TermsPage() {
 
           <h2 style={headingStyle}>5. Updates &amp; Modifications</h2>
           <p>
-            SDOES includes an auto-updater that checks for newer releases from <code>https://sdes-website.vercel.app/version.json</code>.
+            SDOES includes an auto-updater that checks for newer releases from <code>https://sdoes.indevs.in/version.json</code>.
             We may update features, security checks, or these Terms at any time. Continued use after updates constitutes acceptance of the revised Terms.
           </p>
 

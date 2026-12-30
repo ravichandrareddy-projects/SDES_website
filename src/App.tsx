@@ -116,7 +116,7 @@ function Home() {
 
       <div id="sdes-main" style={{ position: 'relative' }}>
         <CanvasSequence folderPath="/frames/SDES_FRAMES_MAIN" frameCount={150} pinDuration={3000} />
-        <TextSection badge="Discipline Enforcement OS" badgeColor={CYAN} title="SDOES V3: The Full" accentWord="System" accentColor={CYAN}
+        <TextSection badge="Discipline Enforcement OS" badgeColor={CYAN} title="SDOES: The Full" accentWord="System" accentColor={CYAN}
           paragraphs={["SDOES is not a productivity app. It is a personal enforcement operating system — built for those who are tired of managing themselves manually.", "SDOES manages it for you. Automatically, relentlessly, without negotiation. Four systems. One mission. Total focus. Total discipline. Total control.", "Your goals do not wait for motivation. SDOES makes sure you never have to wait either."]} />
       </div>
 
@@ -181,7 +181,7 @@ function Home() {
           />
           <DownloadCard
             title="macOS (MacBook)"
-            subtitle="1-click macOS installer — installs SDOES V3.app into /Applications on Apple Silicon & Intel."
+            subtitle="1-click macOS installer — installs SDOES.app into /Applications on Apple Silicon & Intel."
             status="AVAILABLE"
             icon={Apple}
             accentColor="#a78bfa"
@@ -226,6 +226,80 @@ function Home() {
           The difference between dreams and achievements is not talent. Not time. Not luck.<br />
           It is execution — disciplined, enforced, and repeated until it becomes who you are.
         </p>
+      </section>
+
+      {/* ── About SDOES & Google API Compliance ── */}
+      <section id="about-compliance" style={{
+        position: 'relative', width: '100%', display: 'flex',
+        flexDirection: 'column', alignItems: 'center',
+        padding: 'clamp(48px, 7vw, 84px) clamp(16px, 4vw, 40px)', background: 'transparent',
+      }}>
+        <div style={{
+          maxWidth: '920px', width: '100%',
+          padding: 'clamp(24px, 4vw, 40px)',
+          borderRadius: '24px',
+          background: isDark ? 'rgba(8, 12, 22, 0.72)' : 'rgba(255, 255, 255, 0.9)',
+          backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
+          border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(15,23,42,0.1)',
+          boxShadow: isDark ? '0 20px 50px rgba(0,0,0,0.45)' : '0 20px 40px rgba(15,23,42,0.06)',
+        }}>
+          <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+            <SectionBadge text="App Purpose & Google Sign-In" color="#22c55e" />
+            <h2 style={{
+              fontFamily: "'Outfit', sans-serif", fontWeight: 800,
+              fontSize: 'clamp(1.5rem, 3vw, 2.15rem)', letterSpacing: '-0.02em',
+              color: isDark ? '#ffffff' : '#0f172a', margin: 0,
+            }}>
+              About <SdesWordmark /> &amp; Data Safety
+            </h2>
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+            gap: '18px',
+            fontFamily: "'Inter', sans-serif",
+            fontSize: '13.5px',
+            lineHeight: 1.7,
+            color: isDark ? '#cbd5e1' : '#334155',
+          }}>
+            <div style={{ padding: '16px', borderRadius: '14px', background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.03)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.07)'}` }}>
+              <div style={{ fontWeight: 700, color: isDark ? '#fff' : '#0f172a', marginBottom: '6px' }}>What SDOES Does</div>
+              <p style={{ margin: 0 }}>
+                SDOES (Strict Discipline Obsessed EGO System) is a voluntary, local-first personal productivity, study scheduling,
+                and focus timer app for Windows, Linux, macOS, browsers, and Android. Users configure their own study schedules
+                and distraction-blocking rules on their own devices.
+              </p>
+            </div>
+            <div style={{ padding: '16px', borderRadius: '14px', background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.03)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.07)'}` }}>
+              <div style={{ fontWeight: 700, color: isDark ? '#fff' : '#0f172a', marginBottom: '6px' }}>How Google Sign-In Is Used</div>
+              <p style={{ margin: 0 }}>
+                Google Sign-In is used solely for optional account authentication (via Supabase Auth) to verify your identity using
+                only basic profile fields: your <strong>email address</strong> and <strong>display name</strong>. SDOES does not
+                request access to Gmail, Google Drive, Calendar, Contacts, or any restricted Google API scopes.
+              </p>
+            </div>
+            <div style={{ padding: '16px', borderRadius: '14px', background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.03)', border: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.07)'}` }}>
+              <div style={{ fontWeight: 700, color: isDark ? '#fff' : '#0f172a', marginBottom: '6px' }}>Google APIs Compliance</div>
+              <p style={{ margin: 0 }}>
+                SDOES complies with the Google APIs Terms of Service. It does <strong>not</strong> generate, edit, host, or process
+                images, videos, or AI-generated non-consensual intimate imagery (NCII). Any optional AI integrations are strictly
+                text-only schedule helpers using the user&apos;s own API key or manual prompts.
+              </p>
+            </div>
+          </div>
+
+          <div style={{
+            marginTop: '18px', paddingTop: '14px',
+            borderTop: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.08)',
+            display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '16px',
+            fontSize: '12.5px', fontWeight: 600,
+          }}>
+            <Link to="/privacy" style={{ color: '#22c55e', textDecoration: 'none' }}>Privacy Policy →</Link>
+            <Link to="/terms" style={{ color: '#06b6d4', textDecoration: 'none' }}>Terms &amp; Conditions →</Link>
+            <a href="mailto:sdoes141225@gmail.com" style={{ color: isDark ? '#94a3b8' : '#475569', textDecoration: 'none' }}>sdoes141225@gmail.com</a>
+          </div>
+        </div>
       </section>
     </div>
   );

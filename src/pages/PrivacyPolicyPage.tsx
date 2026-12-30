@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
 
           <p>
             SDOES (&ldquo;SDOES&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;) is built as a local-first focus and discipline enforcement application.
-            This Privacy Policy explains what information is collected when you visit <strong>sdes-website.vercel.app</strong>, sign in with an account,
+            This Privacy Policy explains what information is collected when you visit <strong>sdoes.indevs.in</strong>, sign in with an account,
             or use the SDOES desktop, browser extension, or mobile companion apps.
           </p>
 
@@ -107,7 +107,7 @@ export default function PrivacyPolicyPage() {
             <li><strong>Supabase:</strong> Handles user authentication and account management securely over HTTPS.</li>
             <li><strong>Google OAuth:</strong> Used only when you choose <em>Continue with Google</em>. Subject to Google&apos;s Privacy Policy.</li>
             <li><strong>BYOK AI Providers:</strong> If you supply your own API key (e.g., OpenAI, Gemini, Groq, Anthropic, OpenRouter) or copy prompts manually to an external LLM, only the data you submit is sent to that provider.</li>
-            <li><strong>Auto-Updater:</strong> The desktop app checks <code>https://sdes-website.vercel.app/version.json</code> for new releases and does not transmit personal files.</li>
+            <li><strong>Auto-Updater:</strong> The desktop app checks <code>https://sdoes.indevs.in/version.json</code> for new releases and does not transmit personal files.</li>
           </ul>
 
           <h2 style={headingStyle}>5. Data Retention, Control &amp; Deletion</h2>
