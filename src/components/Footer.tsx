@@ -28,6 +28,7 @@ export default function Footer() {
             </div>
             <div className="footer__col">
               <div className="footer__col-title">Resources</div>
+              <a href="/about" className="footer__link">About SDOES</a>
               <Link to="/setup" className="footer__link">Setup Guide</Link>
               <Link to="/login" className="footer__link">Sign In</Link>
               <Link to="/#faq" className="footer__link">FAQ</Link>

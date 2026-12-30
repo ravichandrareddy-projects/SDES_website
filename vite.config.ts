@@ -23,6 +23,11 @@ export default defineConfig({
       async writeBundle({ dir }) {
         if (!dir) throw new Error('Missing output directory')
         const template = await readFile(join(dir, 'index.html'), 'utf8')
+        // Keep the public app overview independent of the client bundle.
+        const overview = await readFile('about.html', 'utf8')
+        const keywords = template.match(/<meta name="keywords"[^>]*>/)?.[0]
+        if (!keywords) throw new Error('Missing site keywords')
+        await writeFile(join(dir, 'about.html'), overview.replace('<!-- keywords -->', () => keywords))
         for (const [path, page] of Object.entries(searchPages)) {
           const title = escapeHtml(page.title)
           const description = escapeHtml(page.description)
