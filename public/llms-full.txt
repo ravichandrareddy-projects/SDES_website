@@ -33,6 +33,9 @@
 - **Android 8.0+:** Direct APK (`sdoes-android.apk`, v1.8.0) available on https://sdoes.indevs.in/ while Google Play listing is being prepared.
 - **Browser Extension (Chrome / Edge / Brave / Firefox):** Download `sdes-browser-extension.zip` (v1.5.0), extract, enable Developer Mode, and click "Load unpacked". Communicates strictly with the local desktop app over `127.0.0.1:4721`.
 
+## Keywords & Use Cases
+SDOES, SDES, Strict Discipline Obsessed EGO System, obsession, obsessed, ego, discipline, self discipline, strict mode, EGO Guardian, distraction traction action, focus app for students, coding deep work app, exam preparation blocker, block Instagram Reels, block YouTube Shorts, stop doomscrolling, stop procrastination, dopamine detox, lock in mode, habit streak tracker, free Cold Turkey alternative, free Freedom alternative, free Forest alternative, free Opal alternative, Windows 10/11 app blocker, Linux RHEL/Fedora/openSUSE/Ubuntu/Debian focus app, macOS distraction blocker, Android APK focus app, Chrome/Edge/Brave/Firefox focus extension, local-first offline productivity software.
+
 ## Frequently Asked Questions
 - **Is SDOES free?** Yes — Early Access v1 is free across Windows, macOS, Linux, Android, and the browser extension.
 - **Does SDOES work offline?** Yes — schedules, blocking, timers, streaks, and local reports work fully offline.

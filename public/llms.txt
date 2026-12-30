@@ -23,6 +23,9 @@ Extended guide: https://sdoes.indevs.in/llms-full.txt
 - Android (Direct APK, v1.8.0): https://sdoes.indevs.in/sdoes-android.apk
 - Browser Extension (Chrome, Edge, Brave, Firefox, v1.5.0 .zip): https://sdoes.indevs.in/sdes-browser-extension.zip
 
+## Key Topics & Search Keywords
+discipline, self-discipline, obsession, obsessed, ego, ego focus, strict mode, focus enforcement OS, distraction blocker, app blocker, website blocker, stop procrastination, stop doomscrolling, dopamine detox, block Instagram Reels, block YouTube Shorts, study scheduler, deep work timer, 1-click study workspace launcher, streak tracker, local-first productivity, offline focus app, Cold Turkey alternative, Freedom alternative, Forest alternative, Opal alternative, Windows 11, Linux (RHEL/Fedora/openSUSE/Ubuntu/Debian), macOS, Android APK, Chrome/Edge/Brave/Firefox extension.
+
 ## Key Pages
 - Home: https://sdoes.indevs.in/
 - Setup Guide: https://sdoes.indevs.in/setup
