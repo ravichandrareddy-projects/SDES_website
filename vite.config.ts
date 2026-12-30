@@ -44,13 +44,9 @@ export default defineConfig({
           // The software and FAQ markup describes only the landing page.
           if (path !== '/') html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
           if (path === '/') {
-            // First paint works even if the animation bundle fails. React replaces it on mount.
-            const css = styles.replace('body {', ':scope {')
-            html = html
-              .replace('</head>', () => '<style>@scope (#root > .overview) {' + css + '}</style></head>')
-              .replace(/<div id="root"><\/div>\s*<noscript>[\s\S]*?<\/noscript>/,
-                () => '<div id="root"><div class="overview">' + summary + '</div></div>')
-            if (!html.includes('class="overview"')) throw new Error('Missing public homepage')
+            // Keep <div id="root"> empty so users never see an unstyled flash while React loads.
+            // Crawlers without JS still read the full overview inside <noscript>.
+            html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, () => `<noscript>${summary}</noscript>`)
           } else {
             const legalPage = path === '/privacy' ? PrivacyPolicyPage : path === '/terms' ? TermsPage : null
             const content = legalPage
