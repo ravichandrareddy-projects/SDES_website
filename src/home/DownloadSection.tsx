@@ -168,19 +168,18 @@ export default function DownloadSection() {
               </span>
               <div>
                 <h3 className="dl-card__title">Linux</h3>
-                <div className="dl-card__sub">Debian · Ubuntu · Fedora · openSUSE</div>
+                <div className="dl-card__sub">Red Hat (RHEL) · Fedora · openSUSE · Debian · Ubuntu</div>
               </div>
             </div>
             <p className="dl-card__desc">
-              Native 64-bit packages with dedicated install commands for .deb and .rpm based
-              distributions.
+              Native 64-bit packages with dedicated install commands for .rpm (RHEL / Fedora / openSUSE) and .deb (Debian / Ubuntu).
             </p>
             <div className="dl-card__actions dl-card__actions--stack">
-              <a href="/SDES_V3_amd64.deb" download className="btn btn--ghost btn--sm">
-                <Download size={14} /> .deb · 34.0 MB
-              </a>
               <a href="/SDES_V3_x86_64.rpm" download className="btn btn--ghost btn--sm">
-                <Download size={14} /> .rpm · 34.0 MB
+                <Download size={14} /> .rpm (RHEL / Fedora / openSUSE) · 34.0 MB
+              </a>
+              <a href="/SDES_V3_amd64.deb" download className="btn btn--ghost btn--sm">
+                <Download size={14} /> .deb (Debian / Ubuntu) · 34.0 MB
               </a>
             </div>
             <div className="dl-card__foot">

@@ -118,8 +118,8 @@ export default function SetupGuidePage() {
             {[
               { name: 'Windows installer', meta: 'v0.2.0 · .exe · 25.3 MB', href: '/SDES_V3_Setup.exe', icon: <WindowsLogo size={20} /> },
               { name: 'macOS installer script', meta: 'Apple Silicon & Intel · .command', href: '/install-sdes-mac.command', icon: <BrandImg name="apple" size={20} /> },
+              { name: 'Linux (.rpm)', meta: 'Red Hat (RHEL) / Fedora / openSUSE · 34.0 MB', href: '/SDES_V3_x86_64.rpm', icon: <BrandImg name="linux" size={20} /> },
               { name: 'Linux (.deb)', meta: 'Debian / Ubuntu · 34.0 MB', href: '/SDES_V3_amd64.deb', icon: <BrandImg name="linux" size={20} /> },
-              { name: 'Linux (.rpm)', meta: 'Fedora / openSUSE · 34.0 MB', href: '/SDES_V3_x86_64.rpm', icon: <BrandImg name="linux" size={20} /> },
               { name: 'Android app — early access', meta: 'Manual APK · v1.8.0 · Google Play soon', href: '/sdoes-android.apk', icon: <Smartphone size={20} /> },
               { name: 'Browser extension', meta: 'v1.5.0 · .zip · 382 KB', href: '/sdes-browser-extension.zip', icon: <Puzzle size={20} /> },
             ].map((d) => (
