@@ -1776,3 +1776,141 @@ html.has-scythe-cursor :is(input, textarea, [contenteditable="true"]) {
     text-shadow: 0 0 10px rgba(255, 38, 64, 0.95), 0 0 22px rgba(255, 30, 56, 0.75);
   }
 }
+
+/* ── Animated Moving Rainbow Borders ─────────────────────────────── */
+@property --sdoes-rainbow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes sdoes-rainbow-spin {
+  to {
+    --sdoes-rainbow-angle: 360deg;
+  }
+}
+
+.chip,
+.eyebrow,
+.pill,
+.stat,
+.dream__card,
+.dream__quote,
+.feature,
+.dl-card,
+.dl-quick__item,
+.faq__item,
+.chapter__card,
+.visual-card,
+.setup-block,
+.setup-nav,
+.app-tile {
+  border-color: transparent !important;
+  background-image:
+    linear-gradient(rgba(7, 11, 20, 0.9), rgba(7, 11, 20, 0.9)),
+    conic-gradient(
+      from var(--sdoes-rainbow-angle),
+      #ff2d55,
+      #ff9f0a,
+      #ffd60a,
+      #2bff88,
+      #00e5ff,
+      #4f8fff,
+      #8b5cf6,
+      #ff2d55
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  animation: sdoes-rainbow-spin 4.5s linear infinite;
+}
+
+.chip:hover,
+.dl-card:hover,
+.dream__card:hover,
+.feature:hover,
+.dl-quick__item:hover,
+.app-tile:hover {
+  animation-duration: 2.2s;
+  background-image:
+    linear-gradient(rgba(10, 16, 28, 0.92), rgba(10, 16, 28, 0.92)),
+    conic-gradient(
+      from var(--sdoes-rainbow-angle),
+      #ff2d55,
+      #ff9f0a,
+      #ffd60a,
+      #2bff88,
+      #00e5ff,
+      #4f8fff,
+      #8b5cf6,
+      #ff2d55
+    );
+}
+
+/* ── Animated Moving Rainbow Borders ─────────────────────────────── */
+@property --sdoes-rainbow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes sdoes-rainbow-spin {
+  to {
+    --sdoes-rainbow-angle: 360deg;
+  }
+}
+
+.chip,
+.eyebrow,
+.pill,
+.stat,
+.dream__card,
+.dream__quote,
+.feature,
+.dl-card,
+.dl-quick__item,
+.faq__item,
+.chapter__card,
+.visual-card,
+.setup-block,
+.setup-nav,
+.app-tile {
+  border-color: transparent !important;
+  background-image:
+    linear-gradient(rgba(7, 11, 20, 0.9), rgba(7, 11, 20, 0.9)),
+    conic-gradient(
+      from var(--sdoes-rainbow-angle),
+      #ff2d55,
+      #ff9f0a,
+      #ffd60a,
+      #2bff88,
+      #00e5ff,
+      #4f8fff,
+      #8b5cf6,
+      #ff2d55
+    );
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  animation: sdoes-rainbow-spin 4.5s linear infinite;
+}
+
+.chip:hover,
+.dl-card:hover,
+.dream__card:hover,
+.feature:hover,
+.dl-quick__item:hover,
+.app-tile:hover {
+  animation-duration: 2.2s;
+  background-image:
+    linear-gradient(rgba(10, 16, 28, 0.92), rgba(10, 16, 28, 0.92)),
+    conic-gradient(
+      from var(--sdoes-rainbow-angle),
+      #ff2d55,
+      #ff9f0a,
+      #ffd60a,
+      #2bff88,
+      #00e5ff,
+      #4f8fff,
+      #8b5cf6,
+      #ff2d55
+    );
+}
