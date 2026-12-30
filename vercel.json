@@ -3,6 +3,7 @@
     { "source": "/pages.xml", "destination": "/sitemap.xml" },
     { "source": "/about", "destination": "/about.html" },
     { "source": "/setup", "destination": "/setup.html" },
+    { "source": "/faq", "destination": "/faq.html" },
     { "source": "/login", "destination": "/login.html" },
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/terms", "destination": "/terms.html" }

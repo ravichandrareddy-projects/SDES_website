@@ -69,6 +69,9 @@ export default function Navbar() {
           <Link to="/setup" className="nav__link">
             Setup Guide
           </Link>
+          <Link to="/faq" className="nav__link">
+            FAQ &amp; Contact
+          </Link>
         </nav>
 
         <div className="nav__actions">
@@ -111,6 +114,9 @@ export default function Navbar() {
             ))}
             <Link to="/setup" className="nav__drawer-link" onClick={() => setOpen(false)}>
               Setup Guide
+            </Link>
+            <Link to="/faq" className="nav__drawer-link" onClick={() => setOpen(false)}>
+              FAQ &amp; Contact
             </Link>
             <Link to="/login" className="nav__drawer-link" onClick={() => setOpen(false)}>
               {webUser ? `Account (${userShortName})` : 'Sign In'}

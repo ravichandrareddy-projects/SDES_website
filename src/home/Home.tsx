@@ -5,7 +5,6 @@ import Dream from './Dream';
 import SystemStory from './SystemStory';
 import Features from './Features';
 import DownloadSection from './DownloadSection';
-import Faq from './Faq';
 
 export default function Home() {
   return (
@@ -51,8 +50,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <Faq />
     </>
   );
 }

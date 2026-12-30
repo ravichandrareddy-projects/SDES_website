@@ -9,6 +9,10 @@ export const searchPages: Record<string, { title: string; description: string }>
     title: 'Install SDOES | Desktop App and Browser Extension Setup',
     description: 'Set up SDOES on Windows, macOS or Linux. Connect the browser extension and configure which apps and websites you can use while studying.',
   },
+  '/faq': {
+    title: 'FAQ & Contact — SDOES',
+    description: 'Answers to common questions about SDOES downloads, offline focus enforcement, privacy, updates, and direct support contact.',
+  },
   '/login': {
     title: 'Sign in to SDOES',
     description: 'Sign in to SDOES with Google or email to verify your account and access downloads.',
