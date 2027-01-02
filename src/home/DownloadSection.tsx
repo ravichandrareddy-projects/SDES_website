@@ -14,7 +14,7 @@ type VersionManifest = {
 
 const FALLBACK_VERSION: VersionManifest = {
   version: '0.2.0',
-  date: '2026-12-29',
+  date: '2027-01-02',
   notes: 'SDOES desktop release.',
 };
 
@@ -116,7 +116,7 @@ export default function DownloadSection() {
             </div>
             <div className="dl-card__foot">
               <span>v{desktopVersion}</span>
-              <span>25.3 MB</span>
+              <span>37.0 MB</span>
               <span>.exe · NSIS installer</span>
             </div>
           </motion.article>
