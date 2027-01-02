@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "id": "sdoes-ego-q4-speed",
+  "display_name": "SDOES EGO Local (Q4_K_M Speed Variant)",
+  "version": "1.0.0",
+  "filename": "sdoes-ego-q4-speed-variant.gguf",
+  "architecture": "Qwen3ForCausalLM (0.6B dense, Q4_K_M)",
+  "license": "Apache-2.0",
+  "bytes": 396708000,
+  "sha256": "23d807f398255d1fb7afbce13e020930b4da2b0c2a48a15299f299bf26f3fab4",
+  "runtime": {
+    "engine": "llama.cpp",
+    "version": "b13885",
+    "platform": "win-cpu-x64",
+    "context_size": 2048,
+    "reasoning": "off"
+  },
+  "download_url": "https://github.com/ravichandrareddy-projects/SDES_desktop/releases/download/ego-model-v1.0.0/sdoes-ego-q4-speed-variant.gguf",
+  "download_note": "Hosted via public GitHub Release ego-model-v1.0.0 on SDES_desktop."
+}
