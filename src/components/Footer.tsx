@@ -42,7 +42,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <span>© 2026 SDOES. All rights reserved.</span>
+          <span>© 2027 SDOES. All rights reserved.</span>
           <span className="footer__motto">Distraction. Traction. Action.</span>
         </div>
       </div>
