@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Download, KeyRound, LogIn, ShieldCheck, X } from 'lucide-react';
 import { loadWebSession, type WebAuthSession } from '../lib/supabaseConfig';
 
-/** Exact 6 SHA-256 tester access code hashes carried over from the previous website. */
+/** SHA-256 tester access code hashes (6 legacy 12-char codes + 1 16-char code). */
 const TESTER_ACCESS_HASHES = new Set<string>([
   '4c0db386e3cd227e56c4f691e7692aa9eb836567c4e7bca9cb051a16788991c7',
   '43d59aa31f3e98c3cf6a261521b2ae41e42325cd9742e904d6237568e674a176',
@@ -11,12 +11,13 @@ const TESTER_ACCESS_HASHES = new Set<string>([
   '18c53e8de859329f87be8a4802d6b7571cf1f9c361fada4249dfdf331facd32a',
   '71d614bc3295d40ddea61f31b32174fadcf3001cb0c686ada6a6b86c1711f642',
   'fa348dcecbf808e2c20445939647e4f0ba2cc9915a8b8f0b968cfb01082e8bae',
+  '0e5d5957b6052f6e16b742d22eeb0333e554b7b34e72264cf437c321a5638465',
 ]);
 
 const WEBSITE_TESTER_KEY = 'sdes_website_tester_hash';
 
 function formatTesterCode(raw: string): string {
-  const clean = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  const clean = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
   const parts = clean.match(/.{1,4}/g) ?? [];
   return parts.join('-');
 }
@@ -102,8 +103,8 @@ export default function DownloadGateModal() {
   const handleVerify = async (e: React.FormEvent) => {
     e.preventDefault();
     const normalized = formatTesterCode(codeInput);
-    if (normalized.length !== 14) {
-      setError('Enter a valid 12-character code (XXXX-XXXX-XXXX)');
+    if (normalized.length !== 14 && normalized.length !== 19) {
+      setError('Enter a valid tester access code (12 or 16 characters)');
       return;
     }
     setVerifying(true);
@@ -225,7 +226,7 @@ export default function DownloadGateModal() {
           <form onSubmit={(e) => void handleVerify(e)}>
             <p style={{ fontSize: '13px', color: '#94a3b8', lineHeight: 1.55, margin: '0 0 12px' }}>
               Signed in as <strong style={{ color: '#e2e8f0' }}>{webUser.email}</strong>. Enter your
-              12-character tester access code (<code>XXXX-XXXX-XXXX</code>) to unlock downloads.
+              tester access code (<code>XXXX-XXXX-XXXX</code> or <code>XXXX-XXXX-XXXX-XXXX</code>) to unlock downloads.
             </p>
             <div style={{ position: 'relative', marginBottom: '10px' }}>
               <KeyRound
@@ -241,8 +242,8 @@ export default function DownloadGateModal() {
                   setCodeInput(formatTesterCode(e.target.value));
                   if (error) setError(null);
                 }}
-                placeholder="XXXX-XXXX-XXXX"
-                maxLength={14}
+                placeholder="XXXX-XXXX-XXXX-XXXX"
+                maxLength={19}
                 spellCheck={false}
                 autoComplete="off"
                 style={{
